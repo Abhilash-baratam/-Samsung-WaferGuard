@@ -1,0 +1,123 @@
+seed: 2026
+
+source:
+  dataset: SECOM
+  path: data/raw/secom.data
+  column_index_base: 0
+  selected_columns:
+    - 115
+    - 250
+    - 388
+    - 522
+    - 527
+    - 524
+    - 429
+    - 520
+    - 252
+    - 117
+    - 526
+    - 390
+    - 255
+    - 120
+
+simulation:
+  synthetic_mapping: true
+  sampling_interval_seconds: 10
+  dropout_probability: 0.005
+  max_clock_offset_seconds: 90
+  drift_min_hours: 2
+  drift_max_hours: 8
+
+sensors:
+
+  RF_FWD_PWR_W:
+    source_column: 115
+    setpoint: 500.0
+    scale: 5.0
+    unit: W
+
+  RF_REFL_PWR_W:
+    source_column: 250
+    setpoint: 5.0
+    scale: 0.5
+    unit: W
+
+  CHMBR_PRESS_mTorr:
+    source_column: 388
+    setpoint: 50.0
+    scale: 1.0
+    unit: mTorr
+
+  THROTTLE_VALVE_POS_pct:
+    source_column: 522
+    setpoint: 45.0
+    scale: 2.0
+    unit: percent
+
+  ESC_TEMP_C:
+    source_column: 527
+    setpoint: 60.0
+    scale: 0.5
+    unit: C
+
+  HE_BACKSIDE_PRESS_Torr:
+    source_column: 524
+    setpoint: 10.0
+    scale: 0.2
+    unit: Torr
+
+  GAS_CF4_sccm:
+    source_column: 429
+    setpoint: 40.0
+    scale: 0.8
+    unit: sccm
+
+  GAS_O2_sccm:
+    source_column: 520
+    setpoint: 10.0
+    scale: 0.3
+    unit: sccm
+
+  SHOWERHEAD_TEMP_C:
+    source_column: 252
+    setpoint: 150.0
+    scale: 0.5
+    unit: C
+
+  HOTPLATE_Z1_C:
+    source_column: 117
+    setpoint: 110.0
+    scale: 0.1
+    unit: C
+
+  HOTPLATE_Z2_C:
+    source_column: 526
+    setpoint: 110.0
+    scale: 0.1
+    unit: C
+
+  HOTPLATE_Z3_C:
+    source_column: 390
+    setpoint: 110.0
+    scale: 0.1
+    unit: C
+
+  CMP_DOWNFORCE_psi:
+    source_column: 255
+    setpoint: 4.0
+    scale: 0.1
+    unit: psi
+
+  CMP_PAD_TEMP_C:
+    source_column: 120
+    setpoint: 35.0
+    scale: 0.5
+    unit: C
+
+  ROBOT_ARM_VIB_g:
+    source_column: 120
+    setpoint: 0.05
+    scale: 0.005
+    unit: g
+    derived: true
+    independent_noise: true

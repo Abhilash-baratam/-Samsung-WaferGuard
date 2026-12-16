@@ -32,3 +32,18 @@ data/sop/
 
 # IDE
 .vscode/
+# Generated datasets and evaluation files
+data/raw/
+data/processed/
+data/evaluation/
+data/fab_context_backup/
+data/sop/
+
+# Temporary debugging files
+fab_coverage_source.txt
+pandas_fix_source.txt
+/sing, polar features and automated tests*
+
+# Coverage files
+.coverage
+htmlcov/

@@ -132,3 +132,43 @@
 - Final Ruff checks.
 - Compressed NPZ file verification.
 These measurements will be recorded during subsequent Week 1 tasks.
+
+
+<!-- DAY3_START -->
+## Day 3 - Fab Context Generation
+
+### Implementation
+
+- Generated synthetic manufacturing routes.
+- Created SECOM-based chamber telemetry.
+- Simulated equipment faults and maintenance.
+- Added tool clock offsets and sensor dropouts.
+- Saved chamber-partitioned Parquet datasets.
+- Selected held-out investigation cases.
+- Separated evaluation answers from case inputs.
+
+### Validation results
+
+| Metric | Result |
+| --- | ---: |
+| Labelled wafers | 172,950 |
+| Wafer lots | 10,762 |
+| Routing steps | 150,668 |
+| Chambers | 20 |
+| Telemetry rows | 10,852,200 |
+| Maintenance records | 941 |
+| Maintenance overlaps | 0 |
+| Investigation cases | 60 |
+| Loc events validated | 720 |
+
+### Limitations
+
+- Factory context is simulated, not real fab data.
+- SECOM sensor names and physical scales are synthetic.
+- Manufacturing routes are not capacity constrained.
+- Mentor-provided SOP corpus is still pending.
+- Fault waveform and RF-hour consistency require further checks.
+- Clock estimation and alignment are Day 4 tasks.
+- Automated quality gates must be recorded separately.
+
+<!-- DAY3_END -->

@@ -1,0 +1,39 @@
+seed: 2026
+
+factory:
+  lot_start_window_days: 60
+  route_step_duration_hours:
+    min: 2
+    max: 6
+  telemetry_interval_seconds: 10
+  fault_window_duration_hours:
+    min: 2
+    max: 8
+  fault_window_overlap_policy: >
+    Later root-cause window replaces overlapping readings computed from the
+    unmodified baseline; overlapping fault effects are never added together.
+  chamber_capacity_limitation: >
+    Lot visits may overlap on a chamber; this simulation does not model
+    production capacity or dispatch scheduling.
+  cohort_effect_window_hours: 4
+  cohort_defect_rate_increase: 0.06
+
+maintenance:
+  wet_clean_rf_hours:
+    min: 300
+    max: 450
+  dry_clean_rf_hours:
+    min: 40
+    max: 60
+  component_rf_limit_hours: 350
+  wet_clean_duration_minutes: 120
+  dry_clean_duration_minutes: 30
+  part_swap_duration_hours: 1
+  loc_seasoning_duration_minutes: 1
+
+telemetry:
+  sensor_mapping_is_simulated: true
+  clock_offset_max_seconds: 90
+  random_dropout_probability: 0.005
+  missing_secom_values: preserve
+  true_clock_offsets_location: data/processed/fab_eval/clock_offsets.parquet
