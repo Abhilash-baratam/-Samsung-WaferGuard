@@ -47,3 +47,4 @@ pandas_fix_source.txt
 # Coverage files
 .coverage
 htmlcov/
+day4_coverage_source.txt

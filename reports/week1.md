@@ -172,3 +172,62 @@ These measurements will be recorded during subsequent Week 1 tasks.
 - Automated quality gates must be recorded separately.
 
 <!-- DAY3_END -->
+
+## Day 4 - Telemetry Alignment and Sensor Feature Engineering
+
+### Completed Tasks
+
+- Estimated clock offsets for all 20 chambers.
+- Corrected telemetry and manufacturing route timestamps.
+- Preserved original manufacturing visit durations.
+- Aligned sensor readings using merge_asof with 30-second tolerance.
+- Forward-filled missing readings for a maximum of 30 seconds.
+- Calculated rolling 15-minute RF power stability.
+- Detected pressure anomalies using rolling z-scores.
+- Calculated hours since cleaning and maintenance.
+- Generated cross-chamber yield comparisons.
+- Generated 48 sensor features using mean, standard deviation and maximum.
+- Added automated integration and unit tests.
+
+### Validation Results
+
+| Metric | Result |
+|---|---:|
+| Total wafers | 172950 |
+| Sensor features | 48 |
+| Investigation records | 150668 |
+| Duplicate wafer IDs | 0 |
+| Missing feature values | 0 |
+| Unmatched sensor records | 0 |
+| Infinite values | 0 |
+| Negative standard deviations | 0 |
+| Clock validation | 20/20 |
+| Mean clock estimation error | 2.45 seconds |
+| Maximum clock estimation error | 5 seconds |
+| Pipeline execution time | 84.56 seconds |
+| Required execution time | Below 180 seconds |
+| Coverage requirement | Passed |
+| Dataset structure validation | Passed |
+
+### Generated Outputs
+
+- estimated_clock_offsets.parquet
+- corrected_routing_steps.parquet
+- route_investigation_features.parquet
+- cross_chamber_yield.parquet
+- wafer_sensor_summary.parquet
+
+### Limitations
+
+- Manufacturing context and chamber faults are simulated.
+- Sensor features are shared by wafers belonging to the same lot.
+- Yield comparisons provide investigation evidence, not proof of causation.
+- Clock accuracy was evaluated against simulated reference offsets.
+- Entry-time sensor alignment does not capture every anomaly during a visit.
+
+### Conclusion
+
+Day 4 telemetry processing and sensor feature engineering completed.
+Dataset structure and execution-time requirements passed.
+The processed features are ready for subsequent model development
+and root-cause investigation.
