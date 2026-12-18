@@ -48,3 +48,6 @@ pandas_fix_source.txt
 .coverage
 htmlcov/
 day4_coverage_source.txt
+
+day5_source.txt
+.ipynb_checkpoints/

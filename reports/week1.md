@@ -231,3 +231,39 @@ Day 4 telemetry processing and sensor feature engineering completed.
 Dataset structure and execution-time requirements passed.
 The processed features are ready for subsequent model development
 and root-cause investigation.
+
+<!-- DAY5_START -->
+## Day 5 - Memory, Polar Features and EDA
+
+| Metric | Result |
+|---|---:|
+| Wafers | 172950 |
+| Polar features | 27 |
+| Sensor features | 48 |
+| Original memory MB | 123.05 |
+| Optimized memory MB | 64.68 |
+| Memory savings | 47.44% |
+| Polar extraction seconds | 31.67 |
+| Peak streaming RSS MB | 163.50 |
+| Center radial peak | 1 |
+| Donut radial peak | 4 |
+| Edge-Ring radial peak | 10 |
+| Lot leakage | None |
+
+### Gate results
+
+- Polar runtime below 120 seconds: PASS
+- Memory savings at least 60 percent: FAIL
+- Peak RSS below 1 GB: PASS
+- Radial peak ordering: PASS
+
+### Limitations
+
+- Fab context and fault signatures are simulated.
+- Memory comparison measures existing DataFrames.
+- Streaming benchmark does not include CNN inference.
+- Radial peak ordering requires visual EDA review.
+- SOP and 8D corpus will be generated in Week 3 using the example permitted by Internmo support.
+- Generated SOPs will be labelled synthetic.
+
+<!-- DAY5_END -->
