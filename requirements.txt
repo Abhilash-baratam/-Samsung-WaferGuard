@@ -33,3 +33,8 @@ psutil
 types-psutil
 nbformat
 nbclient
+
+torch
+torchvision
+scikit-learn
+joblib
