@@ -1,0 +1,9 @@
+seed: 2026
+epochs: 15
+patience: 3
+batch_size: 64
+learning_rate: 0.001
+lambda_s: 0.5
+cpu_threads: 4
+# Set to 0 on Windows for reliable memmap loading.
+workers: 0
