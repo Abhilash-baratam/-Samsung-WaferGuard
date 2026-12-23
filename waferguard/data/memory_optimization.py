@@ -1,7 +1,9 @@
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 
 BASE = Path("data/processed")
 
@@ -37,7 +39,80 @@ def optimize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
             else:
                 result[column] = series.astype("string[pyarrow]")
 
+        current = result[column]
+
+        if pd.api.types.is_numeric_dtype(
+            current
+        ) or pd.api.types.is_datetime64_any_dtype(current):
+            unique_count = current.nunique(dropna=True)
+
+            if 0 < unique_count < len(current) * 0.8:
+                arrow_array = pa.array(current, from_pandas=True)
+                encoded = arrow_array.dictionary_encode()
+
+                if unique_count <= 128:
+                    index_type = pa.int8()
+                elif unique_count <= 32768:
+                    index_type = pa.int16()
+                else:
+                    index_type = pa.int32()
+
+                dictionary = pa.DictionaryArray.from_arrays(
+                    encoded.indices.cast(index_type),
+                    encoded.dictionary,
+                )
+
+                compressed: pd.Series[Any] = pd.Series(
+                    pd.array(
+                        dictionary,
+                        dtype=pd.ArrowDtype(dictionary.type),
+                    ),
+                    index=current.index,
+                    name=current.name,
+                )
+
+                if compressed.memory_usage(deep=True) < current.memory_usage(deep=True):
+                    result[column] = compressed
+
     return result
+
+
+def validate_optimization(
+    original: pd.DataFrame,
+    optimized: pd.DataFrame,
+) -> None:
+    pd.testing.assert_index_equal(original.index, optimized.index)
+    pd.testing.assert_index_equal(original.columns, optimized.columns)
+
+    for column in original.columns:
+        expected = original[column]
+        actual = optimized[column]
+        dtype = actual.dtype
+
+        if isinstance(dtype, pd.ArrowDtype) and pa.types.is_dictionary(
+            dtype.pyarrow_dtype
+        ):
+            decoded = pa.array(actual).dictionary_decode()
+
+            actual = pd.Series(
+                decoded.to_pandas().array,
+                index=actual.index,
+                name=actual.name,
+            )
+
+        missing = expected.isna()
+
+        pd.testing.assert_series_equal(missing, actual.isna())
+
+        pd.testing.assert_series_equal(
+            expected[~missing],
+            actual[~missing],
+            check_dtype=False,
+            check_categorical=False,
+            check_exact=not pd.api.types.is_float_dtype(expected.dtype),
+            rtol=1e-6,
+            atol=1e-8,
+        )
 
 
 def memory_bytes(df: pd.DataFrame) -> int:
@@ -67,15 +142,7 @@ def main() -> None:
         original = pd.read_parquet(path)
         optimized = optimize_dataframe(original)
 
-        pd.testing.assert_frame_equal(
-            original,
-            optimized,
-            check_dtype=False,
-            check_categorical=False,
-            check_exact=False,
-            rtol=1e-6,
-            atol=1e-8,
-        )
+        validate_optimization(original, optimized)
 
         before = memory_bytes(original)
         after = memory_bytes(optimized)

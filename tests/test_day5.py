@@ -1,10 +1,12 @@
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 import pytest
 
 from waferguard.data.memory_optimization import (
     memory_bytes,
     optimize_dataframe,
+    validate_optimization,
 )
 from waferguard.data.memory_streaming import (
     iter_wafer_batches,
@@ -53,14 +55,12 @@ def test_memory_optimization():
     assert memory_bytes(optimized) < memory_bytes(original)
     assert str(optimized["chamber"].dtype) == "category"
     assert optimized["count"].dtype == np.int16
-    assert optimized["pressure"].dtype == np.float32
+    dtype = optimized["pressure"].dtype
+    assert isinstance(dtype, pd.ArrowDtype)
+    assert pa.types.is_dictionary(dtype.pyarrow_dtype)
+    assert dtype.pyarrow_dtype.value_type == pa.float32()
 
-    pd.testing.assert_frame_equal(
-        original,
-        optimized,
-        check_dtype=False,
-        check_categorical=False,
-    )
+    validate_optimization(original, optimized)
 
 
 def test_unique_string_optimization():
@@ -154,3 +154,16 @@ def test_invalid_batch_size(small_memmap):
                 memmap_path=small_memmap,
             )
         )
+
+
+def test_dictionary_timestamp_roundtrip():
+    original = pd.DataFrame(
+        {"timestamp": pd.to_datetime(["2026-01-01", "2026-01-02", None] * 1000)}
+    )
+
+    optimized = optimize_dataframe(original)
+
+    assert memory_bytes(optimized) < memory_bytes(original)
+    assert isinstance(optimized["timestamp"].dtype, pd.ArrowDtype)
+
+    validate_optimization(original, optimized)

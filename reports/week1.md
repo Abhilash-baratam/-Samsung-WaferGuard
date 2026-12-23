@@ -232,6 +232,22 @@ Dataset structure and execution-time requirements passed.
 The processed features are ready for subsequent model development
 and root-cause investigation.
 
+
+## Week 1 Follow-up Benchmark
+
+- Total wafers processed: 172950
+- Polar features: 27
+- Parallel workers: 8
+- Serial processing: 116.40 seconds
+- Parallel processing: 25.49 seconds
+- Speedup: 4.57x
+- Identical serial and parallel results: PASS
+- EDA notebook execution: PASS
+- Automated tests: 104 passed
+- Overall test coverage: 83.36%
+- Benchmark performed on one timed run per method.
+- EDA visual review and mentor approval pending.
+
 <!-- DAY5_START -->
 ## Day 5 - Memory, Polar Features and EDA
 
@@ -241,8 +257,8 @@ and root-cause investigation.
 | Polar features | 27 |
 | Sensor features | 48 |
 | Original memory MB | 123.05 |
-| Optimized memory MB | 64.68 |
-| Memory savings | 47.44% |
+| Optimized memory MB | 45.28 |
+| Memory savings | 63.21% |
 | Polar extraction seconds | 31.67 |
 | Peak streaming RSS MB | 163.50 |
 | Center radial peak | 1 |
@@ -253,7 +269,7 @@ and root-cause investigation.
 ### Gate results
 
 - Polar runtime below 120 seconds: PASS
-- Memory savings at least 60 percent: FAIL
+- Memory savings at least 60 percent: PASS
 - Peak RSS below 1 GB: PASS
 - Radial peak ordering: PASS
 
