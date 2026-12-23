@@ -1,0 +1,21 @@
+bh_q: 0.05
+calibrated_on: known validation wafers
+mahalanobis:
+  percentile_98: 420.3523359448071
+  percentile_99: 504.45011892821935
+  percentile_99.5: 600.2516338352818
+  sigma_2: 338.12606760680967
+  sigma_3: 424.2058750545069
+  sigma_4: 510.28568250220417
+model_version: v014
+mse:
+  percentile_98: 0.019809473305940628
+  percentile_99: 0.02767794393002987
+  percentile_99.5: 0.03696621581912041
+  sigma_2: 0.014797092415392399
+  sigma_3: 0.02045370452105999
+  sigma_4: 0.026110319420695305
+p_value: conservative empirical upper-tail with +1 correction
+ridge: 0.001
+score: mean of validation ECDF ranks
+severity_target: wafer fail_ratio (yield-loss proxy)

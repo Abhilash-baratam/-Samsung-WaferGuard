@@ -144,3 +144,46 @@ Full per-class results: week2_experiments.csv.
 
 Automated correctness tests, overall code coverage, human understanding and mentor approval must be verified separately.
 Week 1 memory-saving gate remains unresolved unless independently revalidated.
+
+<!-- WEEK2_FOLLOWUP_START -->
+## Week 2 - Follow-up Improvement Experiments
+
+- Selected follow-up candidate: v014.
+- Original 12 experiments preserved.
+- Two additional fine-tuning experiments completed: v013 and v014.
+- Candidate selected using validation F1 and minority-class recall penalties.
+- Calibration candidates were evaluated and rejected.
+- Baseline test macro-F1: 62.23%.
+- Follow-up test macro-F1: 82.97%.
+- Cost-weighted recall: 89.56%.
+
+### Measured gates
+
+| Metric | Target | Actual | Status |
+|---|---|---:|---|
+| Macro F1 | >=85% | 82.97% | FAIL |
+| Scratch recall | >=85% | 84.91% | FAIL |
+| Donut recall | >=85% | 94.94% | PASS |
+| Zero-day AUROC | >=90% | 99.00% | PASS |
+| Normal false alarm rate | <=2% | 1.23% | PASS |
+| Original Grad-CAM | >=85% | 60.00% | FAIL |
+
+### Additional findings
+
+- Experimental Block 2 Grad-CAM validation: 81/100.
+- Experimental Block 2 Grad-CAM test: 88/100.
+- Unknown defect recall: 74.88%.
+- Observed false discovery rate: 58.70%.
+- Severity MAE: 0.695 percentage points.
+
+### Limitations and outstanding work
+
+- Macro F1, Scratch recall and original Grad-CAM targets remain unmet.
+- Block 2 Grad-CAM passed the numerical test target but requires mentor acceptance as an alternative method.
+- Novelty false discovery rate remains high.
+- The original test set was previously observed; fresh independent evaluation is recommended.
+- Manufacturing context and sensor-to-wafer relationships are simulated.
+- v014 remains an experimental candidate pending mentor approval.
+
+Full results: reports/week2_final_evaluation.json.
+<!-- WEEK2_FOLLOWUP_END -->

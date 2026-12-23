@@ -1,0 +1,131 @@
+{
+  "selected_model": "v014",
+  "validation_candidates": {
+    "v013": {
+      "macro_f1": 0.8486086406986206,
+      "cwr": 0.8916689069821432,
+      "recall": {
+        "Center": 0.9392592592592592,
+        "Donut": 0.9305555555555556,
+        "Edge-Loc": 0.8200589970501475,
+        "Edge-Ring": 0.9813953488372092,
+        "Loc": 0.8053435114503816,
+        "Scratch": 0.8238636363636364,
+        "none": 0.9790688943119955
+      }
+    },
+    "v014": {
+      "macro_f1": 0.8477899891715845,
+      "cwr": 0.8884328799098158,
+      "recall": {
+        "Center": 0.9274074074074075,
+        "Donut": 0.9027777777777778,
+        "Edge-Loc": 0.859882005899705,
+        "Edge-Ring": 0.9728682170542635,
+        "Loc": 0.7767175572519084,
+        "Scratch": 0.8409090909090909,
+        "none": 0.9789750328515112
+      }
+    }
+  },
+  "test": {
+    "macro_f1": 0.8297053220833069,
+    "cwr": 0.8955505252025,
+    "recall": {
+      "Center": 0.9067688378033205,
+      "Donut": 0.9493670886075949,
+      "Edge-Loc": 0.8747323340471093,
+      "Edge-Ring": 0.964769647696477,
+      "Loc": 0.7640603566529492,
+      "Scratch": 0.8490566037735849,
+      "none": 0.9760582928521859
+    }
+  },
+  "novelty": {
+    "auroc": 0.9899840866701592,
+    "mse_auroc": 0.9762914798293212,
+    "mahalanobis_auroc": 0.9955358568882976,
+    "false_alarm_none": 0.012283136710617627,
+    "false_alarm_known": 0.032694578149123604,
+    "zero_day_recall": 0.7487684729064039,
+    "observed_fdr": 0.5869565217391305,
+    "threshold_comparison": {
+      "mse_sigma_2": {
+        "threshold": 0.014797092415392399,
+        "false_alarm_none": 0.02373351839000694,
+        "zero_day_recall": 0.8334975369458129
+      },
+      "mse_sigma_3": {
+        "threshold": 0.02045370452105999,
+        "false_alarm_none": 0.014781401804302567,
+        "zero_day_recall": 0.7517241379310344
+      },
+      "mse_sigma_4": {
+        "threshold": 0.026110319420695305,
+        "false_alarm_none": 0.009819569743233865,
+        "zero_day_recall": 0.6807881773399015
+      },
+      "mse_percentile_98": {
+        "threshold": 0.019809473305940628,
+        "false_alarm_none": 0.01571825121443442,
+        "zero_day_recall": 0.7625615763546798
+      },
+      "mse_percentile_99": {
+        "threshold": 0.02767794393002987,
+        "false_alarm_none": 0.008917418459403192,
+        "zero_day_recall": 0.6660098522167488
+      },
+      "mse_percentile_99.5": {
+        "threshold": 0.03696621581912041,
+        "false_alarm_none": 0.005412907702984039,
+        "zero_day_recall": 0.5714285714285714
+      },
+      "mahalanobis_sigma_2": {
+        "threshold": 338.12606760680967,
+        "false_alarm_none": 0.009541984732824428,
+        "zero_day_recall": 0.9901477832512315
+      },
+      "mahalanobis_sigma_3": {
+        "threshold": 424.2058750545069,
+        "false_alarm_none": 0.004684247050659264,
+        "zero_day_recall": 0.9625615763546798
+      },
+      "mahalanobis_sigma_4": {
+        "threshold": 510.28568250220417,
+        "false_alarm_none": 0.002741151977793199,
+        "zero_day_recall": 0.9073891625615763
+      },
+      "mahalanobis_percentile_98": {
+        "threshold": 420.3523359448071,
+        "false_alarm_none": 0.004718945176960444,
+        "zero_day_recall": 0.967487684729064
+      },
+      "mahalanobis_percentile_99": {
+        "threshold": 504.45011892821935,
+        "false_alarm_none": 0.0028105482303955585,
+        "zero_day_recall": 0.9113300492610837
+      },
+      "mahalanobis_percentile_99.5": {
+        "threshold": 600.2516338352818,
+        "false_alarm_none": 0.0016655100624566274,
+        "zero_day_recall": 0.8068965517241379
+      }
+    }
+  },
+  "severity_mae_percentage_points": 0.6954185484059017,
+  "original_gradcam_test": {
+    "checked": 100,
+    "peak_hits": 60,
+    "localization_rate": 0.6
+  },
+  "block2_gradcam_validation": {
+    "checked": 100,
+    "hits": 81,
+    "localization_rate": 0.81
+  },
+  "block2_gradcam_test": {
+    "checked": 100,
+    "hits": 88,
+    "localization_rate": 0.88
+  }
+}
