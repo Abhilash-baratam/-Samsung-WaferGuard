@@ -53,3 +53,5 @@ day5_source.txt
 .ipynb_checkpoints/
 
 artifacts/models/
+
+/artifacts/

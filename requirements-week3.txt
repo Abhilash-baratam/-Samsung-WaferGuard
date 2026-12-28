@@ -1,0 +1,11 @@
+# Keep the validated Week 1/2 numeric stack unchanged.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+# Week 3 libraries. Existing PyTorch / torchvision are reused.
+pydantic==2.13.4
+langgraph==1.3.6
+faiss-cpu==1.10.0
+rank-bm25==0.2.2
+sentence-transformers==3.4.1
+transformers==4.48.3

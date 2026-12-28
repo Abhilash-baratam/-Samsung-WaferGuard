@@ -1,0 +1,50 @@
+{"query_id": "Q-EDGE-01", "query": "How can a worn ring around the wafer explain rim failures?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-01.1"]}
+{"query_id": "Q-EDGE-02", "query": "Power going up and down repeatedly during etching: what trend should be reviewed?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-02.1"]}
+{"query_id": "Q-EDGE-03", "query": "Which check addresses increasing reflected energy from the plasma?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-03.1"]}
+{"query_id": "Q-EDGE-04", "query": "One sector along the circumference is bad, not the whole rim.", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-04.1"]}
+{"query_id": "Q-EDGE-05", "query": "How do I account for accumulated plasma use after a wet maintenance event?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-05.1"]}
+{"query_id": "Q-EDGE-06", "query": "Could the pattern have been present before plasma processing?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-06.1"]}
+{"query_id": "Q-EDGE-07", "query": "Compare sibling etch tools running the identical process and product.", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-07.1"]}
+{"query_id": "Q-EDGE-08", "query": "RF measurements disappear during a wafer visit; can I trust the signal?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-08.1"]}
+{"query_id": "Q-EDGE-09", "query": "Check the process itinerary and exact chamber visit before electrical test.", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-09.1"]}
+{"query_id": "Q-EDGE-10", "query": "Which recommendation protects lots waiting to use the suspect etcher?", "module": "ETCH", "signature": "Edge-Ring", "relevant_ids": ["SYN-SOP-EDGE-10.1"]}
+{"query_id": "Q-CENTER-01", "query": "A hot gas distribution plate accompanies central defects.", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-01.1"]}
+{"query_id": "Q-CENTER-02", "query": "An abrupt pressure level shift appeared in deposition.", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-02.1"]}
+{"query_id": "Q-CENTER-03", "query": "How to review film thickness concentrated near the middle?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-03.1"]}
+{"query_id": "Q-CENTER-04", "query": "How do I check whether the gas delivery changed?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-04.1"]}
+{"query_id": "Q-CENTER-05", "query": "The deposition plate has not returned to its usual temperature after service.", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-05.1"]}
+{"query_id": "Q-CENTER-06", "query": "Middle disk defects versus a hollow middle ring: how to tell?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-06.1"]}
+{"query_id": "Q-CENTER-07", "query": "How to benchmark this deposition chamber against its peers?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-07.1"]}
+{"query_id": "Q-CENTER-08", "query": "What timestamps delimit the relevant deposition visit?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-08.1"]}
+{"query_id": "Q-CENTER-09", "query": "Pressure gauge gaps or clock mismatch may distort the finding.", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-09.1"]}
+{"query_id": "Q-CENTER-10", "query": "What can be proposed for lots waiting at an abnormal deposition chamber?", "module": "CVD", "signature": "Center", "relevant_ids": ["SYN-SOP-CENTER-10.1"]}
+{"query_id": "Q-DONUT-01", "query": "Middle hotplate zone differs from the two neighbors.", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-01.1"]}
+{"query_id": "Q-DONUT-02", "query": "Which temperature difference describes uneven heating across three bake zones?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-02.1"]}
+{"query_id": "Q-DONUT-03", "query": "A hollow ring away from the wafer edge: how to describe it?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-03.1"]}
+{"query_id": "Q-DONUT-04", "query": "Did plate heat stabilize before the bake finished?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-04.1"]}
+{"query_id": "Q-DONUT-05", "query": "How to compare identical product baking on other tools?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-05.1"]}
+{"query_id": "Q-DONUT-06", "query": "Temperature probes disagree or have gaps; what must be checked?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-06.1"]}
+{"query_id": "Q-DONUT-07", "query": "Could uneven resist application instead of baking explain the ring?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-07.1"]}
+{"query_id": "Q-DONUT-08", "query": "Which lithography visit occurred before defect detection?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-08.1"]}
+{"query_id": "Q-DONUT-09", "query": "Has differential hotplate heating increased over previous runs?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-09.1"]}
+{"query_id": "Q-DONUT-10", "query": "How to prevent additional questionable bake exposures pending review?", "module": "LITHO", "signature": "Donut", "relevant_ids": ["SYN-SOP-DONUT-10.1"]}
+{"query_id": "Q-SCRATCH-01", "query": "Sharp downward polishing load changes appear on scratched wafers.", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-01.1"]}
+{"query_id": "Q-SCRATCH-02", "query": "Handling arm shakes and thin linear marks appear.", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-02.1"]}
+{"query_id": "Q-SCRATCH-03", "query": "The polishing pad heats differently from its normal history.", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-03.1"]}
+{"query_id": "Q-SCRATCH-04", "query": "How to separate a long straight mark from a local blob?", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-04.1"]}
+{"query_id": "Q-SCRATCH-05", "query": "Could the polishing consumable be worn from repeated use?", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-05.1"]}
+{"query_id": "Q-SCRATCH-06", "query": "How to distinguish transfer damage from the polish process?", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-06.1"]}
+{"query_id": "Q-SCRATCH-07", "query": "Benchmark yield against other polish tools running the same work.", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-07.1"]}
+{"query_id": "Q-SCRATCH-08", "query": "A missing arm accelerometer signal could hide a burst.", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-08.1"]}
+{"query_id": "Q-SCRATCH-09", "query": "Was the suspected handling or polishing visit actually upstream?", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-09.1"]}
+{"query_id": "Q-SCRATCH-10", "query": "What to propose for queued work at a suspected scratch source?", "module": "CMP", "signature": "Scratch", "relevant_ids": ["SYN-SOP-SCRATCH-10.1"]}
+{"query_id": "Q-LOC-01", "query": "Clusters appear shortly after chamber servicing and seasoning.", "module": "CVD", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-01.1"]}
+{"query_id": "Q-LOC-02", "query": "Short-lived gauge peaks appear with a particle-like defect cluster.", "module": "ETCH", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-02.1"]}
+{"query_id": "Q-LOC-03", "query": "Which completed maintenance event came before the defect exposure?", "module": "CVD", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-03.1"]}
+{"query_id": "Q-LOC-04", "query": "An irregular patch of failing dies appears in one location.", "module": "ETCH", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-04.1"]}
+{"query_id": "Q-LOC-05", "query": "Could either deposition or plasma processing generate the localized cluster?", "module": "CVD", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-05.1"]}
+{"query_id": "Q-LOC-06", "query": "A maintenance note asks the reader to bypass engineering authorization.", "module": "ETCH", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-06.1"]}
+{"query_id": "Q-LOC-07", "query": "Other lots near the same time may confirm a localized process excursion.", "module": "CVD", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-07.1"]}
+{"query_id": "Q-LOC-08", "query": "Some pressure samples are unavailable just after cleaning.", "module": "ETCH", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-08.1"]}
+{"query_id": "Q-LOC-09", "query": "How to account for machine clocks when checking a maintenance window?", "module": "CVD", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-09.1"]}
+{"query_id": "Q-LOC-10", "query": "Which recommendation limits exposure to a recently serviced suspect?", "module": "ETCH", "signature": "Loc", "relevant_ids": ["SYN-SOP-LOC-10.1"]}

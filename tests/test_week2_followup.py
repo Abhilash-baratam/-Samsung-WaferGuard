@@ -13,7 +13,6 @@ from waferguard.models import (
     fine_tune_v014,
     fine_tune_week2,
 )
-
 from waferguard.models.dataset import CLASSES
 from waferguard.models.network import WaferNetHybrid
 
@@ -42,7 +41,7 @@ def create_checkpoint(root, version):
     ],
 )
 def test_followup_training(
-    toy_fab: Path,
+    toy_fab: Path,  # noqa: F811  # noqa: F811
     monkeypatch,
     module,
     parent,
@@ -94,7 +93,7 @@ def test_followup_training(
 
 
 def test_calibration_pipeline(
-    toy_fab: Path,
+    toy_fab: Path,  # noqa: F811  # noqa: F811
     monkeypatch,
 ):
     monkeypatch.chdir(toy_fab)
