@@ -10,6 +10,7 @@ import re
 import secrets
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -182,7 +183,7 @@ class ApprovalGate:
             raise PermissionError("Invalid approval token") from error
         self.ledger.parent.mkdir(parents=True, exist_ok=True)
         try:
-            with sqlite3.connect(self.ledger) as db:
+            with closing(sqlite3.connect(self.ledger)) as db, db:
                 db.execute(
                     "CREATE TABLE IF NOT EXISTS approvals (nonce TEXT PRIMARY KEY, dossier TEXT, action TEXT, engineer TEXT)"
                 )

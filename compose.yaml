@@ -1,0 +1,16 @@
+services:
+  waferguard:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      WAFERGUARD_ENGINEER_TOKEN: "${WAFERGUARD_ENGINEER_TOKEN:-}"
+      WAFERGUARD_RUNTIME: "/app/artifacts/week4"
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts/models:/app/artifacts/models:ro
+      - ./artifacts/week3_signal_diagnostic:/app/artifacts/week3_signal_diagnostic:ro
+      - ./artifacts/week4:/app/artifacts/week4
+      - hf_cache:/cache/huggingface
+volumes:
+  hf_cache:

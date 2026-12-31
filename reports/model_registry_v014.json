@@ -1,0 +1,23 @@
+{
+  "serving_model": "v014",
+  "selection": "v015 validation refit did not improve; retain v014",
+  "note": "Experimental serving version, does not meet every original gate.",
+  "files": {
+    "best.pt": {
+      "sha256": "357247bfaf595c9fd5be282fa212629c7ac8733e2936a328646bf93440edf871",
+      "size_bytes": 7663839
+    },
+    "sensor_scaler.json": {
+      "sha256": "65ab0a01f91d81d6782291ab48854852875b0f114f7e77ee9fbd64efdf80709e",
+      "size_bytes": 3550
+    },
+    "novelty_reference.npz": {
+      "sha256": "07b2b3b864fdaf8fc488ffef5c6794f5b3a7bf54022db6298cd305ecf0146da5",
+      "size_bytes": 929921
+    },
+    "thresholds.yaml": {
+      "sha256": "b00dc7627419932cfc459a14e8eec2fc42f1bd9a4b021f4952e430e1a5b6226e",
+      "size_bytes": 639
+    }
+  }
+}

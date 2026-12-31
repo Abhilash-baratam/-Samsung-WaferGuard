@@ -4,7 +4,7 @@
 
 WaferGuard is an AI-powered semiconductor wafer defect detection and root-cause investigation system developed as part of an advanced AI/ML internship project.
 
-The system combines deep learning, manufacturing telemetry analysis, Explainable AI and an LLM-based hypothesis-testing agent to identify wafer defects, investigate suspected chambers and generate evidence-based 8D containment reports for human approval.
+The system combines deep learning, manufacturing telemetry analysis, Explainable AI and a deterministic LangGraph hypothesis-testing agent to identify wafer defects, investigate suspected chambers and generate evidence-based 8D containment reports for human approval.
 
 ## Technologies
 
@@ -31,4 +31,17 @@ The system combines deep learning, manufacturing telemetry analysis, Explainable
 
 ## Project Status
 
-Under development.
+Review candidate; measured limitations are listed in reports/final_report.md.
+
+<!-- WEEK4 REVIEW QUICKSTART -->
+
+## Run the local service
+
+Precondition: prepared data and v014/physical ranker artifacts (see WEEK4_RUN.md).
+
+```powershell
+python -m pip install -r requirements-week4.txt
+python -m uvicorn waferguard.service.api:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. See reports/final_report.md for the measured results and unresolved targets.
