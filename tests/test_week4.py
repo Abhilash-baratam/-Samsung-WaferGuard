@@ -404,6 +404,7 @@ class TestRuntimeHelpers(unittest.TestCase):
         raw = SimpleNamespace(
             index=pd.DataFrame({"lot_id": ["L1"]}, index=["W1"]),
             analyze=lambda _request: vision,
+            version="fixture",
         )
         runtime = FabRuntime.__new__(FabRuntime)
         runtime.fab = SimpleNamespace(
@@ -424,6 +425,7 @@ class TestRuntimeHelpers(unittest.TestCase):
         self.assertEqual(runtime.rank_primary(case, vision, hs), hs)
         self.assertEqual(runtime.rank_fallback(case, vision, hs), hs)
         self.assertEqual(runtime.health()["fallback_calls"], 1)
+        self.assertEqual(runtime.health()["model"], "fixture")
         self.assertEqual(len(list(runtime.score_batches(iter(["W1"])))), 1)
         with self.assertRaises(ValueError):
             list(runtime.score_batches(["W1"], 0))

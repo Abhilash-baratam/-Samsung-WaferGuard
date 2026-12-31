@@ -329,7 +329,7 @@ async def evaluate(
                         "audit_valid_tamper_detected": audit_ok and tamper,
                         "unauthenticated_approval_blocked": deny.status_code == 401,
                     },
-                    "scope": "Synthetic fab, v014, original evidence rules; reused case set, not independent validation.",
+                    "scope": "Synthetic fab, v016, original evidence rules; reused case set, not independent validation.",
                 }
                 (out / "perf.json").write_text(
                     json.dumps(report, indent=2, allow_nan=False), encoding="utf-8"

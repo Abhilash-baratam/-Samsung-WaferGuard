@@ -102,7 +102,7 @@ class FabRuntime:
             root / "artifacts/week3_signal_diagnostic/candidate_ranker.joblib",
             root / "configs/sensor_map.yaml",
         )
-        self.vision = LockedVision(VisionService(base, root / "artifacts/models/v014"))
+        self.vision = LockedVision(VisionService(base, root / "artifacts/models/v016"))
         self.breaker = CircuitBreaker()
         self.rank_lock = Lock()
         self.fallback_lock = Lock()
@@ -134,7 +134,7 @@ class FabRuntime:
 
     def health(self) -> dict[str, Any]:
         return {
-            "model": "v014",
+            "model": self.vision.vision.version,
             "ranker_breaker": self.breaker.snapshot(),
             "fallback_calls": len(self.fallbacks),
         }

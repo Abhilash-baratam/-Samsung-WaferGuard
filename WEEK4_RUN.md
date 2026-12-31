@@ -23,8 +23,8 @@ The real benchmark writes `reports/perf.md` and a unique directory under
 `artifacts/week4/benchmark-*/` with prediction traces, measured JSON and
 audit export. `--all` repeats all 60 cases after the 20-concurrent load test;
 omit it for the quick 20-case performance benchmark. This does not change the
-original 60-case report. The service loads v014 and the existing physical ranker,
-not v015, which showed no validation improvement.
+original 60-case report. The service loads v016 and the existing physical ranker.
+v014 is retained as a historical checkpoint.
 
 Docker (optional if Docker Desktop is installed):
 ```powershell
@@ -32,7 +32,9 @@ docker compose up --build
 ```
 Open the same URL. First start can download the MiniLM model. Local persistent
 runtime data stay in artifacts/week4; never commit audit.key or approval databases.
-The image has not been built in the authoring environment.
+Docker build and container health were verified locally with v016.
+Wait until docker compose ps reports healthy before requesting /health.
+Engineer authentication was not configured in the verified deployment.
 
 Current limits: local synthetic demo, not production equipment; original numerical
 falsification remains unresolved. Do not report all gates passed unless the new

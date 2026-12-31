@@ -1,4 +1,4 @@
-"""Inference-only adapter to the existing v014 checkpoint (no retraining)."""
+"""Inference-only adapter to the selected checkpoint (no retraining)."""
 
 from __future__ import annotations
 
@@ -36,6 +36,10 @@ class VisionService:
         self.index["wafer_id"] = self.index["wafer_id"].astype(str)
         self.index["lot_id"] = self.index["lot_id"].astype(str)
         self.index = self.index.set_index("wafer_id", verify_integrity=True)
+        self._lot_positions = {
+            str(lot): np.asarray(rows, dtype=np.intp)
+            for lot, rows in self.index.groupby("lot_id", sort=False).indices.items()
+        }
         polar = pd.read_parquet(base / "polar_features.parquet")
         polar["wafer_id"] = polar["wafer_id"].astype(str)
         self.polar = polar.set_index("wafer_id", verify_integrity=True)
@@ -80,6 +84,9 @@ class VisionService:
                 )
             }
 
+        for name in ("ref_mse", "ref_distance", "ref_combined"):
+            self.reference[name] = np.sort(self.reference[name])
+
     def analyze(self, request: VisionInput) -> VisionOutput:
         torch = import_module("torch")
         CLASSES = import_module("waferguard.models.dataset").CLASSES
@@ -87,8 +94,6 @@ class VisionService:
         masked_recon_mse = import_module("waferguard.models.losses").masked_recon_mse
         novelty = import_module("waferguard.models.novelty")
         bh_mask = novelty.bh_mask
-        combined_score = novelty.combined_score
-        empirical_p = novelty.empirical_p
         mahalanobis = novelty.mahalanobis
 
         requested = list(dict.fromkeys(request.wafer_ids))
@@ -96,10 +101,13 @@ class VisionService:
             raise ValueError("Duplicate wafer IDs")
         # BH multiple-testing correction is applied to the entire available lot,
         # not just the suspicious wafers that happen to have been requested.
-        if not set(requested).issubset(self.index.index):
+        if not all(wafer_id in self.index.index for wafer_id in requested):
             raise ValueError("Unknown wafer ID")
         lots = self.index["lot_id"].reindex(pd.Index(requested)).unique()
-        selected = self.index.loc[self.index["lot_id"].isin(lots)]
+        selected_positions = np.sort(
+            np.concatenate([self._lot_positions[str(lot)] for lot in lots])
+        )
+        selected = self.index.iloc[selected_positions]
         ids = selected.index.astype(str).tolist()
         positions = {wafer_id: i for i, wafer_id in enumerate(ids)}
         parts: dict[str, list[Any]] = {
@@ -147,13 +155,24 @@ class VisionService:
                     )
         data = {k: np.concatenate(v, axis=0) for k, v in parts.items()}
         mse_values = data["mse"].astype(np.float64)
-        score = combined_score(
-            mse_values,
-            data["distance"],
-            self.reference["ref_mse"],
-            self.reference["ref_distance"],
+        ref_mse = self.reference["ref_mse"]
+        ref_distance = self.reference["ref_distance"]
+        ref_combined = self.reference["ref_combined"]
+
+        mse_rank = np.searchsorted(ref_mse, mse_values, side="right") / len(ref_mse)
+
+        distance_rank = np.searchsorted(
+            ref_distance, data["distance"], side="right"
+        ) / len(ref_distance)
+
+        score = (mse_rank + distance_rank) / 2
+
+        exceed = len(ref_combined) - np.searchsorted(ref_combined, score, side="left")
+
+        p = np.asarray(
+            (1 + exceed) / (len(ref_combined) + 1),
+            dtype=np.float64,
         )
-        p = empirical_p(score, self.reference["ref_combined"])
         flags = np.zeros(len(ids), dtype=bool)
         for lot in lots:
             group = np.flatnonzero(selected["lot_id"].to_numpy() == lot)

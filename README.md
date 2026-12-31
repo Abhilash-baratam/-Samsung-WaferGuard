@@ -31,13 +31,19 @@ The system combines deep learning, manufacturing telemetry analysis, Explainable
 
 ## Project Status
 
-Review candidate; measured limitations are listed in reports/final_report.md.
+Review candidate with v016 deployed locally using Docker.
+
+- 137 tests passed; 80.61% test coverage.
+- All seven Week 4 service benchmark gates passed.
+- Agent evaluation: 8/9 gates passed.
+- Remaining model and falsification limitations are documented
+  in reports/final_report.md.
 
 <!-- WEEK4 REVIEW QUICKSTART -->
 
 ## Run the local service
 
-Precondition: prepared data and v014/physical ranker artifacts (see WEEK4_RUN.md).
+Precondition: prepared data and v016/physical ranker artifacts (see WEEK4_RUN.md).
 
 ```powershell
 python -m pip install -r requirements-week4.txt
