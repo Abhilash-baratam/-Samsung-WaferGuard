@@ -33,8 +33,12 @@ The system combines deep learning, manufacturing telemetry analysis, Explainable
 
 Review candidate with v016 deployed locally using Docker.
 
-- 137 tests passed; 80.61% test coverage.
-- All seven Week 4 service benchmark gates passed.
+- 140 tests passed; 80.71% test coverage.
+- Six of eight Week 4 service benchmark gates passed in the 20-case integration
+  run. The earlier paired 60-case latency was normalized from multi-wafer
+  requests and is not single-request latency. The corrected paired benchmark
+  measured 166.76 ms full-CAM P95 for actual one-wafer requests; the <30 ms
+  target remains unmet. See reports/perf.md.
 - Agent evaluation: 8/9 gates passed.
 - Remaining model and falsification limitations are documented
   in reports/final_report.md.
@@ -51,3 +55,8 @@ python -m uvicorn waferguard.service.api:app --host 127.0.0.1 --port 8000
 ```
 
 Open http://127.0.0.1:8000. See reports/final_report.md for the measured results and unresolved targets.
+
+After an investigation reaches review, use **Print / Save as PDF** in the
+Evidence and 8D report panel. The A4 print view puts the concise dossier on its
+own page and adds a full evidence appendix when needed. It preserves blocked
+and inconclusive states; PDF output uses the browser's print dialog.

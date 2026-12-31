@@ -192,7 +192,8 @@ async def evaluate(
                 selected = complete[0]
                 selected_case = Case.model_validate(selected["case"])
                 selected_result = selected["result"]
-                vision_times = []
+                vision_times: list[float] = []
+                vision_gradcam_times: list[float] = []
                 cohort_times = []
                 dossier = EightDDossier.model_validate(selected_result["dossier"])
                 h = next(h for h in dossier.ranked_hypotheses if h.evidence is not None)
@@ -210,17 +211,24 @@ async def evaluate(
                         )
                     ).to_pydatetime(),
                 )
-                for _ in range(5):
-                    start = perf_counter()
-                    await asyncio.to_thread(
-                        runtime.vision.analyze,
-                        VisionInput(
-                            wafer_ids=selected_case.wafer_ids, return_gradcam=False
-                        ),
-                    )
-                    vision_times.append(
-                        1000 * (perf_counter() - start) / len(selected_case.wafer_ids)
-                    )
+                for _ in range(20):
+                    for return_gradcam, measurements in (
+                        (False, vision_times),
+                        (True, vision_gradcam_times),
+                    ):
+                        start = perf_counter()
+                        await asyncio.to_thread(
+                            runtime.vision.analyze,
+                            VisionInput(
+                                wafer_ids=selected_case.wafer_ids,
+                                return_gradcam=return_gradcam,
+                            ),
+                        )
+                        measurements.append(
+                            1000
+                            * (perf_counter() - start)
+                            / len(selected_case.wafer_ids)
+                        )
                     start = perf_counter()
                     await asyncio.to_thread(runtime.fab.cohort, request)
                     cohort_times.append(1000 * (perf_counter() - start))
@@ -295,10 +303,14 @@ async def evaluate(
                     encoding="utf-8",
                 )
                 vstats, cstats = stats(vision_times), stats(cohort_times)
-                vp95, cp95, lp95 = vstats["p95"], cstats["p95"], latency["p95"]
+                cam_stats = stats(vision_gradcam_times)
+                vp95, vcp95 = vstats["p95"], cam_stats["p95"]
+                cp95, lp95 = cstats["p95"], latency["p95"]
                 report: dict[str, Any] = {
                     "load": perf,
+                    "vision_repeats_per_mode": len(vision_times),
                     "vision_ms_per_requested_wafer": vstats,
+                    "vision_with_gradcam_ms_per_requested_wafer": cam_stats,
                     "cohort_ms": cstats,
                     "memory_mb": {
                         "initial": rss_initial / 2**20,
@@ -315,6 +327,8 @@ async def evaluate(
                     "gates": {
                         "20_investigations_completed": len(complete) == 20,
                         "vision_p95_below_30_ms": vp95 is not None and vp95 < 30,
+                        "vision_with_gradcam_p95_below_30_ms": vcp95 is not None
+                        and vcp95 < 30,
                         "cohort_p95_below_400_ms": cp95 is not None and cp95 < 400,
                         "investigation_p95_below_180_s": lp95 is not None
                         and lp95 < 180,
@@ -347,6 +361,7 @@ async def evaluate(
                     f"- Speedup: {perf['speedup']:.2f}x",
                     f"- Client latency P50/P95: {latency['p50']:.3f}/{latency['p95']:.3f} s",
                     f"- Vision P95 per requested wafer: {vp95:.3f} ms",
+                    f"- Vision with Grad-CAM P95 per requested wafer: {vcp95:.3f} ms",
                     f"- Cohort P95: {cp95:.3f} ms",
                     f"- Parent process RSS initial/peak sampled: {rss_initial / 2**20:.2f}/{peak_rss / 2**20:.2f} MiB",
                     "",

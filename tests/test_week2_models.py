@@ -3,7 +3,13 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from waferguard.models.gradcam import gradcam, heatmap_from_maps, peak_hits
+from waferguard.models.gradcam import (
+    forward_with_gradcam,
+    gradcam,
+    gradcam_autograd_reference,
+    heatmap_from_maps,
+    peak_hits,
+)
 from waferguard.models.losses import FocalLoss, masked_recon_mse
 from waferguard.models.network import WaferNetHybrid, conv_out, transpose_out
 from waferguard.models.novelty import (
@@ -117,6 +123,92 @@ def test_gradcam_quadrant_and_real_model() -> None:
     assert actual.shape == (1, 64, 64)
     assert prediction.shape == (1,)
     assert torch.isfinite(actual).all()
+
+
+def test_gradcam_forward_reuses_features_without_changing_model_outputs() -> None:
+    model = WaferNetHybrid().eval()
+    x = torch.rand(2, 3, 64, 64)
+    sensors = torch.rand(2, 48)
+    with torch.no_grad():
+        expected = model(x, sensors)
+
+    maps = model.encode(x)
+    logits = model.classify(maps)
+    expected_prediction = logits.argmax(dim=1)
+    expected_gradient = torch.autograd.grad(
+        logits.gather(1, expected_prediction[:, None]).sum(), maps
+    )[0]
+    expected_cam = heatmap_from_maps(maps.detach(), expected_gradient.detach())
+
+    actual, heatmap, prediction = forward_with_gradcam(model, x, sensors)
+
+    for expected_value, actual_value in zip(expected, actual, strict=True):
+        assert torch.allclose(expected_value, actual_value, atol=1e-6, rtol=1e-5)
+    assert torch.allclose(expected_cam, heatmap, atol=1e-6, rtol=1e-5)
+    assert torch.equal(expected_prediction, prediction)
+    plain_cam, plain_prediction = gradcam(model, x)
+    assert torch.allclose(expected_cam, plain_cam, atol=1e-6, rtol=1e-5)
+    assert torch.equal(expected_prediction, plain_prediction)
+
+
+def test_forward_with_gradcam_only_builds_requested_heatmaps(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model = WaferNetHybrid().eval()
+    x = torch.rand(3, 3, 64, 64)
+    sensors = torch.rand(3, 48)
+    encoded_batches: list[int] = []
+    heatmap_batches: list[int] = []
+    original_encode = model.encode
+    original_heatmap = heatmap_from_maps
+
+    def count_encode(batch: torch.Tensor) -> torch.Tensor:
+        encoded_batches.append(len(batch))
+        return original_encode(batch)
+
+    def count_heatmap(maps: torch.Tensor, gradients: torch.Tensor) -> torch.Tensor:
+        heatmap_batches.append(len(maps))
+        return original_heatmap(maps, gradients)
+
+    monkeypatch.setattr(model, "encode", count_encode)
+    monkeypatch.setattr("waferguard.models.gradcam.heatmap_from_maps", count_heatmap)
+
+    output, heatmaps, predictions = forward_with_gradcam(
+        model, x, sensors, torch.tensor([1])
+    )
+    assert encoded_batches == [len(x)]
+    assert heatmap_batches == [1]
+    assert heatmaps.shape == (1, 64, 64)
+    with torch.inference_mode():
+        expected = model(x, sensors)
+    reference_heatmap, reference_prediction = gradcam_autograd_reference(model, x[1:2])
+
+    assert torch.allclose(heatmaps, reference_heatmap, atol=1e-6, rtol=1e-5)
+    assert torch.equal(predictions, reference_prediction)
+    for expected_value, actual_value in zip(expected, output, strict=True):
+        assert torch.allclose(expected_value, actual_value, atol=1e-6, rtol=1e-5)
+
+
+def test_cpu_thread_count_does_not_change_inference_outputs() -> None:
+    model = WaferNetHybrid().eval()
+    x = torch.rand(1, 3, 64, 64)
+    sensors = torch.rand(1, 48)
+    original_threads = torch.get_num_threads()
+    try:
+        torch.set_num_threads(4)
+        with torch.inference_mode():
+            four_thread_output = model(x, sensors)
+        torch.set_num_threads(2)
+        with torch.inference_mode():
+            two_thread_output = model(x, sensors)
+    finally:
+        torch.set_num_threads(original_threads)
+
+    for expected, actual in zip(four_thread_output, two_thread_output, strict=True):
+        assert torch.allclose(expected, actual, atol=1e-6, rtol=1e-5)
+    assert torch.equal(
+        four_thread_output.logits.argmax(1), two_thread_output.logits.argmax(1)
+    )
 
 
 def test_experiment_plan() -> None:

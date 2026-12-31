@@ -90,7 +90,9 @@ class VisionService:
     def analyze(self, request: VisionInput) -> VisionOutput:
         torch = import_module("torch")
         CLASSES = import_module("waferguard.models.dataset").CLASSES
-        gradcam = import_module("waferguard.models.gradcam").gradcam
+        forward_with_gradcam = import_module(
+            "waferguard.models.gradcam"
+        ).forward_with_gradcam
         masked_recon_mse = import_module("waferguard.models.losses").masked_recon_mse
         novelty = import_module("waferguard.models.novelty")
         bh_mask = novelty.bh_mask
@@ -123,8 +125,29 @@ class VisionService:
             s = torch.from_numpy(
                 self.sensors.reindex(pd.Index(batch_ids)).to_numpy(dtype=np.float32)
             ).to(self.device)
+            cam_ids = (
+                [i for i, wafer_id in enumerate(batch_ids) if wafer_id in requested]
+                if request.return_gradcam
+                else []
+            )
+            if request.return_gradcam and cam_ids:
+                with torch.inference_mode():
+                    out, maps, _ = forward_with_gradcam(
+                        self.model,
+                        x,
+                        s,
+                        torch.tensor(cam_ids, device=self.device),
+                    )
+                heatmaps = maps.detach().cpu().numpy()
+                for idx, heatmap in zip(cam_ids, heatmaps, strict=True):
+                    y, col = np.unravel_index(int(heatmap.argmax()), heatmap.shape)
+                    peaks[batch_ids[idx]] = (
+                        (int(y), int(col)) if float(heatmap.max()) > 0 else None
+                    )
+            else:
+                with torch.inference_mode():
+                    out = self.model(x, s)
             with torch.inference_mode():
-                out = self.model(x, s)
                 mse = masked_recon_mse(out.recon, x[:, :2], x[:, :2].sum(dim=1) > 0)
                 parts["probs"].append(out.logits.softmax(1).cpu().numpy())
                 parts["mse"].append(mse.cpu().numpy())
@@ -141,18 +164,6 @@ class VisionService:
             parts["edge_ratio"].append(
                 outer.sum(axis=(1, 2)) / np.maximum(failed.sum(axis=(1, 2)), 1)
             )
-            cam_ids = [
-                i for i, wafer_id in enumerate(batch_ids) if wafer_id in requested
-            ]
-            if request.return_gradcam and cam_ids:
-                maps, _ = gradcam(self.model, x[cam_ids])
-                for idx, heatmap in zip(
-                    cam_ids, maps.detach().cpu().numpy(), strict=True
-                ):
-                    y, col = np.unravel_index(int(heatmap.argmax()), heatmap.shape)
-                    peaks[batch_ids[idx]] = (
-                        (int(y), int(col)) if float(heatmap.max()) > 0 else None
-                    )
         data = {k: np.concatenate(v, axis=0) for k, v in parts.items()}
         mse_values = data["mse"].astype(np.float64)
         ref_mse = self.reference["ref_mse"]

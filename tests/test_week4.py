@@ -278,7 +278,16 @@ class TestAPI(unittest.TestCase):
 
     def test_dashboard_health_cases_and_sse(self) -> None:
         with self.client() as client:
-            self.assertIn("WaferGuard", client.get("/").text)
+            dashboard = client.get("/").text
+            self.assertIn("WaferGuard", dashboard)
+            self.assertIn("Print / Save as PDF", dashboard)
+            self.assertIn("@page{size:A4 portrait", dashboard)
+            self.assertIn("All ranked hypotheses and numerical evidence", dashboard)
+            self.assertIn("APPROVAL BLOCKED", dashboard)
+            self.assertIn(
+                "Explicit authenticated engineer approval is still required",
+                dashboard,
+            )
             self.assertTrue(client.get("/health").json()["audit_verified"])
             self.assertEqual(client.get("/cases").status_code, 404)
             path = self.root / "data/evaluation/investigations.jsonl"

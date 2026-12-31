@@ -12,8 +12,12 @@ label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}button,sele
 button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:600}button.secondary{color:#223c53;background:#e8eef4}button:disabled{opacity:.45;cursor:not-allowed}select,input{max-width:100%;width:100%}
 .controls{display:grid;grid-template-columns:minmax(180px,1fr) auto;align-items:end;gap:12px}.split{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.metric{display:flex;gap:15px;flex-wrap:wrap;margin:12px 0}.metric div{background:#eff4f8;border-radius:8px;padding:12px;min-width:120px;flex:1}.metric small{color:#60788b;display:block}.metric strong{font-size:19px;display:block;margin-top:5px}.canvases{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}canvas{width:100%;max-width:260px;image-rendering:pixelated;background:#142534;border-radius:9px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th,td{padding:9px;border-bottom:1px solid var(--line)}th{color:#557083}tr:last-child td{border:0}.badge{padding:4px 8px;border-radius:5px;display:inline-block;font-weight:600;font-size:12px;background:#edf1f5}.pass{background:#e1f1e8;color:#126538}.fail{background:#ffecdf;color:#99480b}.muted{color:#5a6e7e;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scroll{max-height:360px;overflow:auto}.log{font-family:monospace;white-space:pre-wrap;font-size:12px;color:#476077;max-height:170px;overflow:auto}.notice{padding:10px 12px;background:#fff2df;color:#81510b;border-radius:7px;margin-bottom:12px;font-size:14px}.hidden,[hidden]{display:none!important}ul{padding-left:20px;margin:5px 0}li{margin-bottom:6px}
 @media(max-width:850px){main{padding:12px}.split{grid-template-columns:1fr}.metric strong{font-size:16px}header{padding:16px}}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-title h2{margin:0}.print-report{display:none}.print-page{color:#172331;font-family:Arial,sans-serif;font-size:8pt;line-height:1.22}.print-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #163957;padding-bottom:5px;margin-bottom:6px}.print-header h1{font-size:16pt;margin:0 0 2px}.print-kicker{font-size:7pt;text-transform:uppercase;letter-spacing:1px;color:#365d79}.print-stamp{font-size:8pt;font-weight:bold;border:1px solid currentColor;border-radius:4px;padding:4px 7px}.print-stamp.pass{color:#126538}.print-stamp.fail{color:#99480b}.print-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.print-meta>div,.print-panel,.print-d{border:1px solid #ccd5de;border-radius:4px;padding:5px;break-inside:avoid}.print-meta small{display:block;color:#526678;font-size:6.5pt;text-transform:uppercase}.print-meta strong{display:block;font-size:8pt;overflow-wrap:anywhere}.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.print-panel h2{font-size:9pt;margin:0 0 4px;color:#153a58}.print-panel p{margin:2px 0}.print-table{width:100%;border-collapse:collapse;font-size:7pt}.print-table th,.print-table td{padding:3px 4px;border-bottom:1px solid #d6dee5;vertical-align:top;text-align:left}.print-table th{color:#40576a;font-size:6.5pt}.print-eightd{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}.print-d h3{font-size:7.5pt;color:#153a58;margin:0 0 2px}.print-d p{font-size:7pt;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.print-evidence{margin:5px 0}.print-evidence h3,.print-appendix h2{font-size:9pt;margin:8px 0 4px;color:#153a58}.print-evidence p{margin:2px 0}.print-subhead{font-size:8pt;font-weight:bold;margin:6px 0 3px}.print-citation{border-left:2px solid #557b99;padding:3px 6px;margin:4px 0;break-inside:avoid}.print-citation p{margin:2px 0}.print-mono{font-family:Consolas,monospace;font-size:6.5pt;overflow-wrap:anywhere}.print-footer{border-top:1px solid #aebbc7;padding-top:4px;margin-top:6px;font-size:6.5pt;color:#526678}.print-appendix{font-size:7.5pt}.print-page.has-appendix{break-after:page}.print-warning{padding:4px 6px;background:#fff2df;border:1px solid #e6c88e;border-radius:4px;margin:4px 0}.print-small{font-size:6.5pt;color:#526678}
+@page{size:A4 portrait;margin:9mm}
+@media print{html,body{background:#fff!important;color:#172331!important}body>header,body>main{display:none!important}body>#printReport{display:block!important;margin:0;padding:0}.print-page{width:100%;max-width:none}.print-meta>div,.print-panel,.print-d{border-color:#aebbc7;border-radius:0}.print-table th,.print-table td{border-color:#c5cdd5}.print-appendix .print-evidence{break-inside:avoid}.print-citation{break-inside:avoid}a{color:inherit;text-decoration:none}}
 </style></head>
 <body><header><strong>WaferGuard</strong><span id="health">Connecting…</span></header>
+<div id="printReport" class="print-report" aria-hidden="true"></div>
 <main><h1>Excursion investigation</h1>
 <p class="muted">Synthetic fab simulation · Human approval required · No equipment connection</p>
 <section><div class="controls"><div><label for="cases">Investigation case</label><select id="cases"><option>Loading cases…</option></select></div><button id="run" disabled>Start investigation</button></div>
@@ -26,7 +30,7 @@ button{background:var(--blue);color:white;border:0;cursor:pointer;font-weight:60
 <label for="layer">Explanation layer</label><select id="layer"><option value="block3">Block 3 — agent inference layer</option><option value="block2">Block 2 — experimental localization</option></select>
 </section>
 <section><h2>Investigation summary</h2><div id="root" class="metric"></div><div id="gates"></div><h3 style="margin-top:16px">Ranked chamber visits</h3><div class="scroll"><table><thead><tr><th>Chamber</th><th>Step</th><th>Evidence status</th><th>Score</th></tr></thead><tbody id="rank"></tbody></table></div></section></div>
-<div class="split"><section><h2>Evidence and 8D report</h2><div id="dossier" class="scroll"></div></section><section><h2>Engineer review</h2>
+<div class="split"><section><div class="section-title"><h2>Evidence and 8D report</h2><button id="printButton" type="button">Print / Save as PDF</button></div><div id="dossier" class="scroll"></div></section><section><h2>Engineer review</h2>
 <div id="approvalNotice" class="notice"></div><label for="action">Proposed action</label><select id="action"></select>
 <div class="grid" style="margin-top:12px"><div><label for="name">Engineer name</label><input id="name" autocomplete="off"></div><div><label for="token">Engineer token</label><input id="token" type="password" autocomplete="off"></div></div>
 <label for="reason" style="margin-top:12px">Rejection reason</label><input id="reason" placeholder="More evidence required">
@@ -42,7 +46,210 @@ async function request(path,options){const res=await fetch(path,options);const d
 function metrics(parent,values){parent.replaceChildren();values.forEach(([a,b])=>{let box=add(parent,"div","");add(box,"small",a);add(box,"strong",b)})}
 function current(){return cases[Number($("cases").value)]}
 function caseInfo(){const c=current();$("caseinfo").textContent=c?c.lot_id+" · "+c.wafer_ids.length+" wafer(s) · "+c.detected_at_tool:""}
-function update(data){job=data;$("status").textContent=data.status+(data.error?" — "+data.error:"");$("progress").textContent=data.stages.join(" → ");if(data.result){render(data);$("run").disabled=false}if(["ERROR","TIMEOUT","REJECTED","APPROVED"].includes(data.status))$("run").disabled=false}
+const eightDSections=[["D1_team","D1 — Team"],["D2_problem","D2 — Problem description"],["D3_containment","D3 — Containment"],["D4_root_cause","D4 — Root-cause analysis"],["D5_corrective_plan","D5 — Corrective plan"],["D6_validate","D6 — Validate corrective action"],["D7_prevent","D7 — Prevent recurrence"],["D8_close","D8 — Closure"]];
+function printText(parent,tag,text="",cls=""){const el=document.createElement(tag);el.className=cls;el.textContent=String(text);parent.append(el);return el}
+function printNumber(value,digits=2){return typeof value==="number"&&Number.isFinite(value)?value.toFixed(digits):"Not available"}
+function printRate(value){return typeof value==="number"&&Number.isFinite(value)?(value*100).toFixed(1)+"%":"Not available"}
+function printMeta(parent,label,value){const cell=printText(parent,"div");printText(cell,"small",label);printText(cell,"strong",value??"Not available")}
+function printTable(parent,headers,rows){const table=printText(parent,"table","","print-table"),head=printText(table,"thead"),body=printText(table,"tbody"),tr=printText(head,"tr");headers.forEach(x=>printText(tr,"th",x));rows.forEach(row=>{const line=printText(body,"tr");row.forEach(value=>printText(line,"td",value??"Not available"))});return table}
+function citationKind(id){if(/(?:^|[-_])SOP(?:[-_.]|$)/i.test(id))return"SOP";if(/(?:^|[-_])8D(?:[-_.]|$)/i.test(id))return"8D";return"Retrieved source"}
+function approvalPresentation(data,d){const status=data.status||"UNKNOWN",gates=d.gates||{},failed=Object.entries(gates).filter(([,ok])=>!ok).map(([name])=>name.replaceAll("_"," ")),actions=Array.isArray(d.recommended_actions)?d.recommended_actions:[],eligible=status==="REVIEW"&&Object.keys(gates).length>0&&Object.values(gates).every(Boolean)&&actions.length>0;let label;if(status==="APPROVED")label="APPROVED — SIMULATION";else if(status==="REJECTED")label="REJECTED";else if(eligible)label="PENDING HUMAN APPROVAL";else if(status==="REVIEW")label="APPROVAL BLOCKED";else label="NOT APPROVED — "+status;const reasons=[...failed];if(status==="REVIEW"&&!actions.length)reasons.push("no citation-backed recommended action");if(!reasons.length&&status==="REVIEW"&&!eligible)reasons.push("required evidence gates are not satisfied");return{label,eligible,reasons}}
+function syncApprovalNotice(data){const d=data.result.dossier,state=approvalPresentation(data,d),notice=$("approvalNotice");if(state.eligible)notice.textContent="All evidence gates passed. Explicit authenticated engineer approval is still required; no action has been executed.";else if(data.status==="REVIEW")notice.textContent="APPROVAL BLOCKED: "+(state.reasons.join("; ")||"evidence requirements are incomplete")+". No action was approved or executed.";else if(data.status==="APPROVED")notice.textContent="APPROVED for simulation only. No production equipment action is implied.";else if(data.status==="REJECTED")notice.textContent="Investigation rejected; no action was executed.";else notice.textContent="Approval unavailable: "+data.status+"."}
+function printEvidence(parent,h,index){
+ const e=h.evidence,block=printText(parent,"section","","print-evidence");
+ printText(block,"h3",`${index+1}. ${h.chamber_id} · ${h.module} · step ${h.step_seq} · ${h.status}`);
+ printText(block,"p",`Score ${printNumber(h.score,3)} · prior ${printRate(h.prior)} · evidence ${e?.evidence_strength||"not supplied"}`);
+ if(!e){
+  printText(block,"p","No cohort evidence supplied. This is inconclusive, not evidence that the chamber is healthy.","print-warning");
+  return;
+ }
+ printTable(block,["Cohort / comparison","Value"],[
+  ["Chamber center time",e.center_ts||"Not available"],
+  ["Cohort lots / wafers",`${printNumber(e.cohort_lots,0)} / ${printNumber(e.cohort_wafers,0)}`],
+  ["Baseline lots",printNumber(e.baseline_lots,0)],
+  ["Signature match / baseline",`${printRate(e.signature_match_rate)} / ${printRate(e.baseline_match_rate)}`],
+  ["Lift / yield delta",`${printNumber(e.lift)}x / ${printNumber(e.yield_delta_pts)} pp`],
+  ["Wet clean / PM age",`${printNumber(e.hours_since_wet_clean)} h / ${printNumber(e.hours_since_pm)} h`],
+  ["Time alignment / evidence ID",`${printNumber(e.skew_corrected_s,0)} s / ${e.evidence_id||"Not supplied"}`]
+ ]);
+ const sensors=Object.entries(e.sensor_drift||{});
+ if(sensors.length){
+  printText(block,"p","Sensor telemetry (z scores and reference counts):","print-subhead");
+  printTable(block,["Sensor","Mean z","Rolling 15 std z","Std ratio","Samples / reference"],sensors.map(([name,s])=>[
+   name,printNumber(s.mean_z),printNumber(s.rolling15_std_z),printNumber(s.std_ratio),
+   `${printNumber(s.samples,0)} / ${printNumber(s.reference_samples,0)}`
+  ]));
+ }
+ printText(block,"p",Array.isArray(e.injection_alerts)&&e.injection_alerts.length
+  ?"Recorded injection alerts: "+e.injection_alerts.join("; ")
+  :"No injection alerts returned; this is not evidence that a chamber is healthy.");
+ if(Array.isArray(e.cohort_lot_ids)&&e.cohort_lot_ids.length)
+  printText(block,"p","Matched cohort lot IDs: "+e.cohort_lot_ids.join(", "),"print-small");
+ if(e.physical_evidence){
+  const p=e.physical_evidence;
+  printText(block,"p",`Physical evidence: ${printNumber(p.peer_gt1_count,0)}/${printNumber(p.peer_n,0)} peers with >1 pp prior-visit yield drop; ${printNumber(p.novel_fraction)} novel fraction; ${printNumber(p.observation_minutes)} observation minutes; prior status ${p.prior_status||"Not supplied"}.`);
+  Object.entries(p.signals||{}).forEach(([name,s])=>printText(block,"p",
+   `${name}: ${printNumber(s.active_count,0)} active; ${printRate(s.coverage)} coverage; ${printRate(s.active_fraction)} active fraction; near-center ${printRate(s.near_center_fraction)}; episode distance ${printNumber(s.episode_distance_min)} min; ramp 10/30 min ${printNumber(s.ramp_center_10min)} / ${printNumber(s.ramp_center_30min)}; q10 ramp ${printNumber(s.ramp_center_q10_min)}; support ${printNumber(s.ramp_support)}.`));
+  Object.entries(p.mechanism_probs||{}).forEach(([name,value])=>printText(block,"p",`Mechanism ${name}: ${printRate(value)}.`));
+ }
+}
+function renderPrintReport(data){
+ const d=data.result.dossier,v=data.result.vision||{};
+ const results=Array.isArray(v.results)?v.results:[];
+ const selected=results.find(w=>w.wafer_id===$("wafer").value)||results[0];
+ const predictions=selected?.class_probs
+  ?Object.entries(selected.class_probs).sort((a,b)=>b[1]-a[1])
+  :[];
+ const best=predictions[0];
+ const ranked=Array.isArray(d.ranked_hypotheses)?d.ranked_hypotheses:[];
+ const citations=Array.isArray(d.citations)?d.citations:[];
+ const sections=d.sections||{},gates=d.gates||{};
+ const state=approvalPresentation(data,d);
+ const verified=Boolean(d.audit_hash)&&["REVIEW","APPROVED","REJECTED"].includes(data.status);
+ const elapsed=data.elapsed_seconds??data.result.seconds??null;
+ const report=$("printReport");
+ report.replaceChildren();
+ report.setAttribute("aria-hidden","false");
+
+ const front=printText(report,"article","","print-page");
+ const header=printText(front,"div","","print-header");
+ const heading=printText(header,"div");
+ printText(heading,"div","SYNTHETIC FAB SIMULATION · NOT A CONTROL ACTION","print-kicker");
+ printText(heading,"h1","8D Investigation Dossier");
+ printText(heading,"p",`${d.case_id} · Lot ${d.lot_id} · Detected at ${d.detection_tool||"Not supplied"}`);
+ printText(header,"span",state.label,"print-stamp "+(state.eligible||data.status==="APPROVED"?"pass":"fail"));
+
+ const meta=printText(front,"div","","print-meta");
+ printMeta(meta,"Investigation case",d.case_id);
+ printMeta(meta,"Detected defect / dossier signature",d.signature||"Not supplied");
+ printMeta(meta,"Selected wafer prediction",best
+  ?`${best[0]} · ${printRate(best[1])} confidence`
+  :"Not provided by vision result");
+ printMeta(meta,"Model version",d.model_version||v.model_version||"Not supplied");
+ printMeta(meta,"Suspected chamber",d.root_cause_chamber||"UNRESOLVED / INCONCLUSIVE");
+ printMeta(meta,"Investigation time",elapsed===null?"Not available":`${printNumber(elapsed)} s`);
+ printMeta(meta,"Evidence integrity",verified?"VERIFIED by service":"NOT VERIFIED");
+ printMeta(meta,"Human approval",state.label);
+ if(d.root_cause_chamber)
+  printText(front,"p",`Provisional suspected root cause: ${d.root_cause_chamber}. Detection and ranking are not causal confirmation.`,"print-warning");
+
+ const hypotheses=printText(front,"div","","print-grid");
+ const rankPanel=printText(hypotheses,"section","","print-panel");
+ printText(rankPanel,"h2","Ranked chambers and hypothesis status");
+ const counts={SUPPORTED:0,FALSIFIED:0,INCONCLUSIVE:0,UNTESTED:0};
+ ranked.forEach(h=>{
+  if(Object.prototype.hasOwnProperty.call(counts,h.status))counts[h.status]++;
+ });
+ printText(rankPanel,"p",`Supported ${counts.SUPPORTED} · Falsified ${counts.FALSIFIED} · Inconclusive ${counts.INCONCLUSIVE} · Untested ${counts.UNTESTED}`);
+ const visible=ranked.slice(0,3);
+ printTable(rankPanel,["Rank","Chamber / step","Status","Score"],visible.map((h,i)=>[
+  String(i+1),`${h.chamber_id} / ${h.step_seq}`,h.status,printNumber(h.score,3)
+ ]));
+ if(ranked.length>visible.length)
+  printText(rankPanel,"p",`${ranked.length-visible.length} additional ranked hypotheses and their evidence are in the appendix.`,"print-small");
+
+ const evidencePanel=printText(hypotheses,"section","","print-panel");
+ printText(evidencePanel,"h2","Numerical cohort and telemetry evidence");
+ const primary=ranked[0];
+ if(primary?.evidence){
+  const e=primary.evidence;
+  printText(evidencePanel,"p",`${primary.chamber_id} · ${e.evidence_strength} · ${printNumber(e.cohort_lots,0)} cohort lots / ${printNumber(e.baseline_lots,0)} baseline lots · yield ${printNumber(e.yield_delta_pts)} pp · signature lift ${printNumber(e.lift)}x`);
+  Object.entries(e.sensor_drift||{}).forEach(([name,s])=>printText(evidencePanel,"p",
+   `${name}: mean z ${printNumber(s.mean_z)}, rolling std z ${printNumber(s.rolling15_std_z)} (${printNumber(s.samples,0)} samples).`
+  ));
+ }else{
+  printText(evidencePanel,"p","No numerical cohort evidence supplied; absence is not evidence of a healthy chamber.");
+ }
+
+ const evidenceSummary=printText(front,"section","","print-panel");
+ printText(evidenceSummary,"h2","Evidence verification and approval");
+ const gateRows=Object.entries(gates).map(([name,ok])=>[name.replaceAll("_"," "),ok?"PASS":"BLOCKED"]);
+ printTable(evidenceSummary,["Integrity / gate","Status"],[
+  ["Dossier hash check",verified?"VERIFIED":"NOT VERIFIED"],...gateRows
+ ]);
+ if(!state.eligible&&state.reasons.length){
+  printText(evidenceSummary,"p","Approval blocked: "+state.reasons.join("; ")+". No approval or corrective work is implied.","print-warning");
+ }else if(state.eligible){
+  printText(evidenceSummary,"p","All dossier gates pass. Explicit authenticated engineer approval is still required; no action has been executed.");
+ }else if(data.status==="APPROVED"){
+  printText(evidenceSummary,"p","Authenticated simulated approval recorded by the service. This does not indicate production equipment action.");
+ }else{
+  printText(evidenceSummary,"p",state.label);
+ }
+ const actions=Array.isArray(d.recommended_actions)?d.recommended_actions:[];
+ const actionDetails=actions.map(action=>{
+  const refs=citations.filter(c=>c.action===action).map(c=>c.section_id);
+  return refs.length?`${action} [${refs.join(", ")}]`:`${action} [no matching citation]`;
+ });
+ printText(evidenceSummary,"p",actions.length
+  ?`Dossier-proposed actions (not performed): ${actionDetails.join("; ")}.`
+  :"No citation-backed corrective action is available in this dossier.");
+
+ const d4=String(sections.D4_root_cause||"");
+ const appendixNeeded=ranked.length>1||citations.length>0||d4.length>240||
+  ranked.some(h=>Object.keys(h.evidence?.sensor_drift||{}).length>2);
+ if(appendixNeeded)front.classList.add("has-appendix");
+ const eightd=printText(front,"div","","print-eightd");
+ eightDSections.forEach(([key,label])=>{
+  const card=printText(eightd,"section","","print-d");
+  printText(card,"h3",label);
+  let text=sections[key]||"Not provided by the dossier.";
+  if(key==="D4_root_cause"&&text.length>240)
+   text=`Provisional suspected chamber: ${d.root_cause_chamber||"unresolved"}. Full ranked analysis and numerical evidence are in the appendix.`;
+  printText(card,"p",text);
+ });
+
+ const citationSummary=printText(front,"section","","print-panel");
+ printText(citationSummary,"h2",`Retrieved SOP / 8D citations (${citations.length})`);
+ if(citations.length){
+  citations.slice(0,2).forEach(c=>printText(citationSummary,"p",
+   `${citationKind(c.section_id)} · ${c.section_id} · proposed action: ${c.action}`
+  ));
+  if(citations.length>2)
+   printText(citationSummary,"p",`${citations.length-2} additional citations with exact source text are in the appendix.`,"print-small");
+ }else{
+  printText(citationSummary,"p","No SOP/8D citations were returned. No citation-backed action is presented.");
+ }
+ printText(front,"p",`Audit hash: ${d.audit_hash||"Not available"}`,"print-mono");
+ printText(front,"footer","Synthetic simulation only. Recommendations are proposals; containment, maintenance, validation and closure are not represented as completed work.","print-footer");
+
+ if(appendixNeeded){
+  const appendix=printText(report,"article","","print-page print-appendix");
+  printText(appendix,"h2","Evidence appendix");
+  printText(appendix,"p","Complete dossier evidence and citations are shown below; unavailable values remain marked as unavailable and are not treated as healthy evidence.","print-warning");
+  printText(appendix,"h2","All ranked hypotheses and numerical evidence");
+  ranked.forEach((h,i)=>printEvidence(appendix,h,i));
+  printText(appendix,"h2","All retrieved SOP / 8D citations");
+  if(citations.length){
+   citations.forEach(c=>{
+    const card=printText(appendix,"div","","print-citation");
+    printText(card,"p",`${citationKind(c.section_id)} · ${c.section_id} · action ${c.action}`,"print-subhead");
+    printText(card,"p",c.quote);
+   });
+  }else{
+   printText(appendix,"p","No citations were returned by retrieval.");
+  }
+  printText(appendix,"h2","Complete eight-section dossier text");
+  eightDSections.forEach(([key,label])=>{
+   const block=printText(appendix,"section","","print-evidence");
+   printText(block,"h3",label);
+   printText(block,"p",sections[key]||"Not provided by the dossier.");
+  });
+  printText(appendix,"h2","Gate and provenance details");
+  printTable(appendix,["Field","Value"],[
+   ["Case / lot",`${d.case_id} / ${d.lot_id}`],
+   ["Dossier audit hash",d.audit_hash||"Not available"],
+   ["Evidence verification",verified?"VERIFIED by service":"NOT VERIFIED"],
+   ["Approval status",state.label],
+   ["Failed gates",state.reasons.join("; ")||"None reported"],
+   ["Falsified hypotheses",Array.isArray(d.falsified)
+    ?d.falsified.map(h=>`${h.chamber_id} step ${h.step_seq}`).join(", ")||"None recorded"
+    :"Not supplied"],
+   ["Investigation time",elapsed===null?"Not available":`${printNumber(elapsed)} s`]
+  ]);
+ }
+}
+function update(data){job=data;$("status").textContent=data.status+(data.error?" — "+data.error:"");$("progress").textContent=data.stages.join(" → ");if(data.result){render(data);renderPrintReport(data);syncApprovalNotice(data);$("run").disabled=false}if(["ERROR","TIMEOUT","REJECTED","APPROVED"].includes(data.status))$("run").disabled=false}
 function render(data){const d=data.result.dossier, v=data.result.vision.results;$("result").hidden=false;
 const old=$("wafer").value; $("wafer").replaceChildren();v.forEach(w=>option($("wafer"),w.wafer_id,w.wafer_id));if(v.some(w=>w.wafer_id===old))$("wafer").value=old;
 metrics($("root"),[["Signature",d.signature],["Suspected chamber",d.root_cause_chamber||"Unresolved"],["Elapsed",(data.elapsed_seconds||data.result.seconds).toFixed(2)+"s"]]);
@@ -54,6 +261,7 @@ waferMetrics();if(!map||map.wafer_id!==$("wafer").value)loadPreview()}
 function waferMetrics(){let w=job.result.vision.results.find(x=>x.wafer_id===$("wafer").value);if(!w)return;let best=Object.entries(w.class_probs).sort((a,b)=>b[1]-a[1])[0];metrics($("visionMetrics"),[["Prediction",best[0]],["Confidence",(best[1]*100).toFixed(1)+"%"],["Novelty",w.novelty.is_novel?"Flagged":"Known"],["Yield-loss proxy",w.severity_yield_loss_pct.toFixed(2)+"%"]])}
 function draw(){if(!map)return;for(const id of ["original","overlay"]){let ctx=$(id).getContext("2d"), im=ctx.createImageData(64,64),heat=map[$("layer").value];for(let y=0;y<64;y++)for(let x=0;x<64;x++){let v=map.pixels[y][x],i=(y*64+x)*4,c=v===1?[42,169,160]:v===2?[232,73,66]:[18,37,52];let a=id==="overlay"&&v?Math.min(1,Math.max(0,heat[y][x]))*.75:0;[255,179,26].forEach((h,k)=>im.data[i+k]=Math.round(c[k]*(1-a)+h*a));im.data[i+3]=255}ctx.putImageData(im,0,0)}}
 async function loadPreview(){const id=job.job_id,w=$("wafer").value;try{$("previewStatus").textContent="Loading actual wafer and explanation…";const data=await request("/wafer/"+id+"/"+encodeURIComponent(w));if(job.job_id!==id||$("wafer").value!==w)return;map=data;draw();$("previewStatus").textContent=""}catch(e){$("previewStatus").textContent=e.message}}
+$("printButton").onclick=()=>window.print();
 $("wafer").onchange=()=>{waferMetrics();loadPreview()};$("layer").onchange=draw;$("cases").onchange=caseInfo;
 $("run").onclick=async()=>{try{$("run").disabled=true;$("result").hidden=true;map=null;$("decision").textContent="";if(stream)stream.close();const data=await request("/excursion",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(current())});update(data);stream=new EventSource("/stream/"+data.job_id);stream.onmessage=e=>{const p=JSON.parse(e.data);update(p);if(["REVIEW","ERROR","TIMEOUT","APPROVED","REJECTED"].includes(p.status))stream.close()};stream.onerror=async()=>{stream.close();try{update(await request("/status/"+data.job_id))}catch(err){$("status").textContent=err.message}$("run").disabled=false}}catch(e){$("status").textContent=e.message;$("run").disabled=false}};
 async function decide(kind){try{const payload=kind==="approve"?{engineer:$("name").value,action:$("action").value}:{engineer:$("name").value,reason:$("reason").value};let result=await request("/"+kind+"/"+job.job_id,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+$("token").value},body:JSON.stringify(payload)});$("decision").textContent=result.status;update(await request("/status/"+job.job_id))}catch(e){$("decision").textContent=e.message}}

@@ -1,0 +1,26 @@
+{
+  "false_alarm_percent": {
+    "classification": 1.842470506592644,
+    "novelty": 1.2109646079111727,
+    "combined": 2.8383067314365027,
+    "passed": false
+  },
+  "device": "cpu",
+  "model": "v016",
+  "vision_with_gradcam": {
+    "samples": 20,
+    "p95_ms": 91.50146499951006,
+    "cpu_target_passed": false
+  },
+  "batch_vision": {
+    "wafers": 256,
+    "seconds": 1.0986579999998867,
+    "gradcam_included": false,
+    "passed": true
+  },
+  "rag": {
+    "samples": 20,
+    "p95_ms": 27.31246999983342,
+    "passed": true
+  }
+}

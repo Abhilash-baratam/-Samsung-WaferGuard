@@ -1,0 +1,3242 @@
+{
+  "baseline_git_revision": "21708542dd164b450f035cb3846208392970ea86",
+  "candidate": "working-tree implementation; v016; full VisionService.analyze; CAM enabled",
+  "cases": 60,
+  "warmup_calls_excluded": 0,
+  "all_timed_observations_included": true,
+  "order": "Paired per case; baseline-first and candidate-first alternate.",
+  "latency_ms_per_requested_wafer": {
+    "baseline": {
+      "count": 60,
+      "mean_ms": 22.947380673416532,
+      "p50_ms": 21.211050000601972,
+      "p95_ms": 33.86801000096965,
+      "max_ms": 131.45760000043083
+    },
+    "candidate": {
+      "count": 60,
+      "mean_ms": 14.068911601166063,
+      "p50_ms": 14.106499998888467,
+      "p95_ms": 23.308080000242622,
+      "max_ms": 27.818200000183424
+    }
+  },
+  "latency_ms_per_call": {
+    "baseline": {
+      "count": 60,
+      "mean_ms": 51.17484666673894,
+      "p50_ms": 25.936949999959324,
+      "p95_ms": 176.67454000047636,
+      "max_ms": 290.896900000007
+    },
+    "candidate": {
+      "count": 60,
+      "mean_ms": 31.417203333361005,
+      "p50_ms": 17.234300000382063,
+      "p95_ms": 104.28922500068427,
+      "max_ms": 191.6228999998566
+    }
+  },
+  "equivalence": {
+    "all_wafers": 195,
+    "max_probability_abs_delta": 0.0,
+    "max_novelty_or_severity_abs_delta": 0.0,
+    "predicted_class_changes": 0,
+    "novelty_flag_changes": 0,
+    "gradcam_peak_changes": 6
+  },
+  "slowest_all_measurements_retained": [
+    {
+      "case_id": "CASE-001",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 131.45760000043083,
+      "ms_per_requested_wafer": 131.45760000043083,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-032",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 38.4570000005624,
+      "ms_per_requested_wafer": 38.4570000005624,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-017",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 38.12420000031125,
+      "ms_per_requested_wafer": 38.12420000031125,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-027",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 33.644000001004315,
+      "ms_per_requested_wafer": 33.644000001004315,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-016",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 31.401000000187196,
+      "ms_per_requested_wafer": 31.401000000187196,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-008",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 30.95219999886467,
+      "ms_per_requested_wafer": 30.95219999886467,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-023",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 30.07889999935287,
+      "ms_per_requested_wafer": 30.07889999935287,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-032",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 27.818200000183424,
+      "ms_per_requested_wafer": 27.818200000183424,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-018",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 26.31879999898956,
+      "ms_per_requested_wafer": 26.31879999898956,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-043",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 26.117199999134755,
+      "ms_per_requested_wafer": 26.117199999134755,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-028",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 25.756700000783894,
+      "ms_per_requested_wafer": 25.756700000783894,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-030",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 25.444599999900674,
+      "ms_per_requested_wafer": 25.444599999900674,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-053",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.855899999238318,
+      "ms_per_requested_wafer": 24.855899999238318,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-024",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.836500000674278,
+      "ms_per_requested_wafer": 24.836500000674278,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-047",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.725499999476597,
+      "ms_per_requested_wafer": 24.725499999476597,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-004",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.626200000056997,
+      "ms_per_requested_wafer": 24.626200000056997,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-026",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.619899999379413,
+      "ms_per_requested_wafer": 24.619899999379413,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-025",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.56050000000687,
+      "ms_per_requested_wafer": 24.56050000000687,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-028",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.388800000451738,
+      "ms_per_requested_wafer": 24.388800000451738,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-048",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.729599999569473,
+      "ms_per_requested_wafer": 23.729599999569473,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-011",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.637600001165993,
+      "ms_per_requested_wafer": 23.637600001165993,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-004",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.589100001117913,
+      "ms_per_requested_wafer": 23.589100001117913,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-022",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.380499998893356,
+      "ms_per_requested_wafer": 23.380499998893356,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-008",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.25120000023162,
+      "ms_per_requested_wafer": 23.25120000023162,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-041",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.737100000085775,
+      "ms_per_requested_wafer": 22.737100000085775,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-014",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.64160000049742,
+      "ms_per_requested_wafer": 22.64160000049742,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-057",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.231100001590676,
+      "ms_per_requested_wafer": 22.231100001590676,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-052",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.22339999934775,
+      "ms_per_requested_wafer": 22.22339999934775,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-060",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.01270000114164,
+      "ms_per_requested_wafer": 22.01270000114164,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-059",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.858099999008118,
+      "ms_per_requested_wafer": 21.858099999008118,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-058",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.67819999885978,
+      "ms_per_requested_wafer": 21.67819999885978,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-035",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 43.174200000066776,
+      "ms_per_requested_wafer": 21.587100000033388,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-056",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.503300000404124,
+      "ms_per_requested_wafer": 21.503300000404124,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-013",
+      "mode": "baseline",
+      "requested_wafers": 4,
+      "elapsed_ms": 85.60109999962151,
+      "ms_per_requested_wafer": 21.400274999905378,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-038",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 42.523399999481626,
+      "ms_per_requested_wafer": 21.261699999740813,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-012",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.247300001050462,
+      "ms_per_requested_wafer": 21.247300001050462,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-005",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.174800000153482,
+      "ms_per_requested_wafer": 21.174800000153482,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-049",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.044099999926402,
+      "ms_per_requested_wafer": 21.044099999926402,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-006",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.0203000006004,
+      "ms_per_requested_wafer": 21.0203000006004,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-017",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.957000000635162,
+      "ms_per_requested_wafer": 20.957000000635162,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-033",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 62.81529999978375,
+      "ms_per_requested_wafer": 20.938433333261248,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-007",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.8003000007011,
+      "ms_per_requested_wafer": 20.8003000007011,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-052",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.61909999974887,
+      "ms_per_requested_wafer": 20.61909999974887,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-019",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.59920000101556,
+      "ms_per_requested_wafer": 20.59920000101556,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-055",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.5919999989419,
+      "ms_per_requested_wafer": 20.5919999989419,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-051",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.037199999933364,
+      "ms_per_requested_wafer": 20.037199999933364,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-020",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.638399999166722,
+      "ms_per_requested_wafer": 19.638399999166722,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-030",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.62909999929252,
+      "ms_per_requested_wafer": 19.62909999929252,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-054",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.61709999886807,
+      "ms_per_requested_wafer": 19.61709999886807,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-044",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.392999998672167,
+      "ms_per_requested_wafer": 19.392999998672167,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-029",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 38.40610000042943,
+      "ms_per_requested_wafer": 19.203050000214716,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-015",
+      "mode": "baseline",
+      "requested_wafers": 9,
+      "elapsed_ms": 170.35070000019914,
+      "ms_per_requested_wafer": 18.927855555577683,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-018",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 18.643100000190316,
+      "ms_per_requested_wafer": 18.643100000190316,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-001",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 17.416400000001886,
+      "ms_per_requested_wafer": 17.416400000001886,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-042",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 52.17899999843212,
+      "ms_per_requested_wafer": 17.39299999947737,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-011",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 17.05220000076224,
+      "ms_per_requested_wafer": 17.05220000076224,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-045",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 33.98720000041067,
+      "ms_per_requested_wafer": 16.993600000205333,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-027",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 16.837500001201988,
+      "ms_per_requested_wafer": 16.837500001201988,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-026",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 16.652300000714604,
+      "ms_per_requested_wafer": 16.652300000714604,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-040",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 32.5847000003705,
+      "ms_per_requested_wafer": 16.29235000018525,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-009",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 32.28830000080052,
+      "ms_per_requested_wafer": 16.14415000040026,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-060",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.872100000706268,
+      "ms_per_requested_wafer": 15.872100000706268,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-016",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.810000000783475,
+      "ms_per_requested_wafer": 15.810000000783475,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-022",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.723700000307872,
+      "ms_per_requested_wafer": 15.723700000307872,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-043",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.599000000293017,
+      "ms_per_requested_wafer": 15.599000000293017,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-046",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 30.9863000002224,
+      "ms_per_requested_wafer": 15.4931500001112,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-025",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.47729999947478,
+      "ms_per_requested_wafer": 15.47729999947478,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-044",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.469099998881575,
+      "ms_per_requested_wafer": 15.469099998881575,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-039",
+      "mode": "baseline",
+      "requested_wafers": 5,
+      "elapsed_ms": 76.93570000083128,
+      "ms_per_requested_wafer": 15.387140000166255,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-010",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 45.70090000015625,
+      "ms_per_requested_wafer": 15.233633333385418,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-005",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.125600000828854,
+      "ms_per_requested_wafer": 15.125600000828854,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-020",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.992500000516884,
+      "ms_per_requested_wafer": 14.992500000516884,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-047",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.962400000513298,
+      "ms_per_requested_wafer": 14.962400000513298,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-042",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 44.408599998860154,
+      "ms_per_requested_wafer": 14.802866666286718,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-019",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.672000001155538,
+      "ms_per_requested_wafer": 14.672000001155538,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-012",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.644699998825672,
+      "ms_per_requested_wafer": 14.644699998825672,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-014",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.501300000119954,
+      "ms_per_requested_wafer": 14.501300000119954,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-053",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.474900001005153,
+      "ms_per_requested_wafer": 14.474900001005153,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-057",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.440000000831787,
+      "ms_per_requested_wafer": 14.440000000831787,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-049",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.188799999828916,
+      "ms_per_requested_wafer": 14.188799999828916,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-054",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.17319999927713,
+      "ms_per_requested_wafer": 14.17319999927713,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-007",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.039799998499802,
+      "ms_per_requested_wafer": 14.039799998499802,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-038",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 27.759300000980147,
+      "ms_per_requested_wafer": 13.879650000490074,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-010",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 41.001499999765656,
+      "ms_per_requested_wafer": 13.667166666588551,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-006",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.64090000060969,
+      "ms_per_requested_wafer": 13.64090000060969,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-058",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.54199999877892,
+      "ms_per_requested_wafer": 13.54199999877892,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-024",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.5296999997081,
+      "ms_per_requested_wafer": 13.5296999997081,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-059",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.215700000728248,
+      "ms_per_requested_wafer": 13.215700000728248,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-040",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 26.027199999589357,
+      "ms_per_requested_wafer": 13.013599999794678,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-050",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 38.94100000070466,
+      "ms_per_requested_wafer": 12.98033333356822,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-051",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.832500000513392,
+      "ms_per_requested_wafer": 12.832500000513392,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-056",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.57629999963683,
+      "ms_per_requested_wafer": 12.57629999963683,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-041",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.384499999825493,
+      "ms_per_requested_wafer": 12.384499999825493,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-048",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.308999999731896,
+      "ms_per_requested_wafer": 12.308999999731896,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-055",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.28830000036396,
+      "ms_per_requested_wafer": 12.28830000036396,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-021",
+      "mode": "baseline",
+      "requested_wafers": 8,
+      "elapsed_ms": 98.25330000057875,
+      "ms_per_requested_wafer": 12.281662500072343,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-002",
+      "mode": "candidate",
+      "requested_wafers": 4,
+      "elapsed_ms": 48.11569999947096,
+      "ms_per_requested_wafer": 12.02892499986774,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-029",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 23.38650000092457,
+      "ms_per_requested_wafer": 11.693250000462285,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-034",
+      "mode": "baseline",
+      "requested_wafers": 25,
+      "elapsed_ms": 290.896900000007,
+      "ms_per_requested_wafer": 11.63587600000028,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-037",
+      "mode": "baseline",
+      "requested_wafers": 15,
+      "elapsed_ms": 173.19180000049528,
+      "ms_per_requested_wafer": 11.546120000033019,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-023",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 11.537299998963135,
+      "ms_per_requested_wafer": 11.537299998963135,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-035",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 22.959700001592864,
+      "ms_per_requested_wafer": 11.479850000796432,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-002",
+      "mode": "baseline",
+      "requested_wafers": 4,
+      "elapsed_ms": 45.61529999955383,
+      "ms_per_requested_wafer": 11.403824999888457,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-015",
+      "mode": "candidate",
+      "requested_wafers": 9,
+      "elapsed_ms": 102.32440000072529,
+      "ms_per_requested_wafer": 11.369377777858366,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-031",
+      "mode": "baseline",
+      "requested_wafers": 24,
+      "elapsed_ms": 271.04049999979907,
+      "ms_per_requested_wafer": 11.293354166658295,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-009",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 22.133800001029158,
+      "ms_per_requested_wafer": 11.066900000514579,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-003",
+      "mode": "baseline",
+      "requested_wafers": 11,
+      "elapsed_ms": 120.8044000013615,
+      "ms_per_requested_wafer": 10.982218181941954,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-013",
+      "mode": "candidate",
+      "requested_wafers": 4,
+      "elapsed_ms": 42.67780000009225,
+      "ms_per_requested_wafer": 10.669450000023062,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-046",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 20.80980000027921,
+      "ms_per_requested_wafer": 10.404900000139605,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-033",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 30.339000000822125,
+      "ms_per_requested_wafer": 10.113000000274042,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-036",
+      "mode": "baseline",
+      "requested_wafers": 25,
+      "elapsed_ms": 242.84660000012082,
+      "ms_per_requested_wafer": 9.713864000004833,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-045",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 17.678099999102415,
+      "ms_per_requested_wafer": 8.839049999551207,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-031",
+      "mode": "candidate",
+      "requested_wafers": 24,
+      "elapsed_ms": 191.6228999998566,
+      "ms_per_requested_wafer": 7.984287499994025,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-050",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 22.965000000112923,
+      "ms_per_requested_wafer": 7.655000000037641,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-034",
+      "mode": "candidate",
+      "requested_wafers": 25,
+      "elapsed_ms": 191.288899999563,
+      "ms_per_requested_wafer": 7.65155599998252,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-039",
+      "mode": "candidate",
+      "requested_wafers": 5,
+      "elapsed_ms": 33.70170000016515,
+      "ms_per_requested_wafer": 6.740340000033029,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-037",
+      "mode": "candidate",
+      "requested_wafers": 15,
+      "elapsed_ms": 85.77629999854253,
+      "ms_per_requested_wafer": 5.718419999902835,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-036",
+      "mode": "candidate",
+      "requested_wafers": 25,
+      "elapsed_ms": 141.62089999990712,
+      "ms_per_requested_wafer": 5.664835999996285,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-021",
+      "mode": "candidate",
+      "requested_wafers": 8,
+      "elapsed_ms": 44.163799999296316,
+      "ms_per_requested_wafer": 5.5204749999120395,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-003",
+      "mode": "candidate",
+      "requested_wafers": 11,
+      "elapsed_ms": 57.989199998701224,
+      "ms_per_requested_wafer": 5.271745454427384,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    }
+  ],
+  "profiled_slowest_requests": {
+    "baseline:CASE-001": "         3779 function calls (3433 primitive calls) in 0.030 seconds\n\n   Ordered by: cumulative time\n   List reduced from 391 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.030    0.030 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.030    0.030 vision_baseline.py:90(analyze)\n     89/7    0.000    0.000    0.021    0.003 module.py:1784(_wrapped_call_impl)\n     89/7    0.000    0.000    0.021    0.003 module.py:1792(_call_impl)\n       16    0.000    0.000    0.019    0.001 container.py:254(forward)\n        2    0.000    0.000    0.017    0.008 network.py:55(encode)\n        6    0.000    0.000    0.014    0.002 blocks.py:20(forward)\n        1    0.000    0.000    0.013    0.013 network.py:65(forward)\n       22    0.000    0.000    0.013    0.001 conv.py:564(forward)\n       22    0.000    0.000    0.012    0.001 conv.py:546(_conv_forward)\n       22    0.012    0.001    0.012    0.001 {built-in method torch.conv2d}\n        1    0.000    0.000    0.010    0.010 benchmark_gradcam_matched.py:52(autograd_gradcam)\n\n\n",
+    "baseline:CASE-032": "         3779 function calls (3433 primitive calls) in 0.024 seconds\n\n   Ordered by: cumulative time\n   List reduced from 391 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.024    0.024 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.024    0.024 vision_baseline.py:90(analyze)\n     89/7    0.000    0.000    0.017    0.002 module.py:1784(_wrapped_call_impl)\n     89/7    0.000    0.000    0.017    0.002 module.py:1792(_call_impl)\n       16    0.000    0.000    0.016    0.001 container.py:254(forward)\n        2    0.000    0.000    0.014    0.007 network.py:55(encode)\n        6    0.000    0.000    0.012    0.002 blocks.py:20(forward)\n       22    0.000    0.000    0.010    0.000 conv.py:564(forward)\n       22    0.000    0.000    0.010    0.000 conv.py:546(_conv_forward)\n       22    0.010    0.000    0.010    0.000 {built-in method torch.conv2d}\n        1    0.000    0.000    0.010    0.010 network.py:65(forward)\n        1    0.000    0.000    0.009    0.009 benchmark_gradcam_matched.py:52(autograd_gradcam)\n\n\n",
+    "baseline:CASE-017": "         3777 function calls (3431 primitive calls) in 0.035 seconds\n\n   Ordered by: cumulative time\n   List reduced from 391 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.035    0.035 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.035    0.035 vision_baseline.py:90(analyze)\n     89/7    0.000    0.000    0.027    0.004 module.py:1784(_wrapped_call_impl)\n     89/7    0.000    0.000    0.027    0.004 module.py:1792(_call_impl)\n       16    0.000    0.000    0.024    0.002 container.py:254(forward)\n        2    0.000    0.000    0.020    0.010 network.py:55(encode)\n        6    0.000    0.000    0.018    0.003 blocks.py:20(forward)\n        1    0.000    0.000    0.017    0.017 network.py:65(forward)\n       22    0.000    0.000    0.016    0.001 conv.py:564(forward)\n       22    0.000    0.000    0.016    0.001 conv.py:546(_conv_forward)\n       22    0.016    0.001    0.016    0.001 {built-in method torch.conv2d}\n        1    0.000    0.000    0.012    0.012 benchmark_gradcam_matched.py:52(autograd_gradcam)\n\n\n",
+    "candidate:CASE-032": "         3381 function calls (3113 primitive calls) in 0.019 seconds\n\n   Ordered by: cumulative time\n   List reduced from 372 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.019    0.019 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.019    0.019 vision.py:90(analyze)\n        1    0.000    0.000    0.013    0.013 _contextlib.py:153(inference_mode)\n        1    0.000    0.000    0.013    0.013 gradcam.py:30(forward_with_gradcam)\n     51/8    0.000    0.000    0.012    0.001 module.py:1784(_wrapped_call_impl)\n     51/8    0.000    0.000    0.012    0.001 module.py:1792(_call_impl)\n        9    0.000    0.000    0.011    0.001 container.py:254(forward)\n        1    0.000    0.000    0.009    0.009 network.py:55(encode)\n        3    0.000    0.000    0.008    0.003 blocks.py:20(forward)\n       11    0.000    0.000    0.007    0.001 conv.py:564(forward)\n       11    0.000    0.000    0.006    0.001 conv.py:546(_conv_forward)\n       11    0.006    0.001    0.006    0.001 {built-in method torch.conv2d}\n\n\n",
+    "candidate:CASE-004": "         3379 function calls (3111 primitive calls) in 0.018 seconds\n\n   Ordered by: cumulative time\n   List reduced from 372 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.018    0.018 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.018    0.018 vision.py:90(analyze)\n        1    0.000    0.000    0.013    0.013 _contextlib.py:153(inference_mode)\n        1    0.000    0.000    0.013    0.013 gradcam.py:30(forward_with_gradcam)\n     51/8    0.000    0.000    0.011    0.001 module.py:1784(_wrapped_call_impl)\n     51/8    0.000    0.000    0.011    0.001 module.py:1792(_call_impl)\n        9    0.000    0.000    0.011    0.001 container.py:254(forward)\n        1    0.000    0.000    0.007    0.007 network.py:55(encode)\n        3    0.000    0.000    0.006    0.002 blocks.py:20(forward)\n       11    0.000    0.000    0.006    0.001 conv.py:564(forward)\n       11    0.000    0.000    0.005    0.000 conv.py:546(_conv_forward)\n       11    0.005    0.000    0.005    0.000 {built-in method torch.conv2d}\n\n\n",
+    "candidate:CASE-028": "         3381 function calls (3113 primitive calls) in 0.019 seconds\n\n   Ordered by: cumulative time\n   List reduced from 372 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.019    0.019 benchmark_gradcam_matched.py:68(request_output)\n        1    0.001    0.001    0.019    0.019 vision.py:90(analyze)\n        1    0.000    0.000    0.014    0.014 _contextlib.py:153(inference_mode)\n        1    0.000    0.000    0.014    0.014 gradcam.py:30(forward_with_gradcam)\n     51/8    0.000    0.000    0.012    0.002 module.py:1784(_wrapped_call_impl)\n     51/8    0.000    0.000    0.012    0.002 module.py:1792(_call_impl)\n        9    0.000    0.000    0.012    0.001 container.py:254(forward)\n        1    0.000    0.000    0.009    0.009 network.py:55(encode)\n        3    0.000    0.000    0.008    0.003 blocks.py:20(forward)\n       11    0.000    0.000    0.007    0.001 conv.py:564(forward)\n       11    0.000    0.000    0.007    0.001 conv.py:546(_conv_forward)\n       11    0.007    0.001    0.007    0.001 {built-in method torch.conv2d}\n\n\n"
+  },
+  "per_case_equivalence": [
+    {
+      "case_id": "CASE-001",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-002",
+      "wafers_compared": 4,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-003",
+      "wafers_compared": 11,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-004",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-005",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-006",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-007",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-008",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-009",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-010",
+      "wafers_compared": 3,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-011",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-012",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-013",
+      "wafers_compared": 4,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-014",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-015",
+      "wafers_compared": 9,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-016",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-017",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-018",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-019",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-020",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-021",
+      "wafers_compared": 8,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-022",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-023",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-024",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-025",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-026",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-027",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-028",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-029",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-030",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-031",
+      "wafers_compared": 24,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-032",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-033",
+      "wafers_compared": 3,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-034",
+      "wafers_compared": 25,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 5
+    },
+    {
+      "case_id": "CASE-035",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-036",
+      "wafers_compared": 25,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-037",
+      "wafers_compared": 15,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-038",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-039",
+      "wafers_compared": 5,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-040",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-041",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-042",
+      "wafers_compared": 3,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-043",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-044",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-045",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-046",
+      "wafers_compared": 2,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-047",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-048",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-049",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-050",
+      "wafers_compared": 3,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-051",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 1
+    },
+    {
+      "case_id": "CASE-052",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-053",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-054",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-055",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-056",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-057",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-058",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-059",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    },
+    {
+      "case_id": "CASE-060",
+      "wafers_compared": 1,
+      "max_class_probability_abs_delta": 0.0,
+      "max_novelty_or_severity_abs_delta": 0.0,
+      "predicted_class_changes": 0,
+      "novelty_flag_changes": 0,
+      "gradcam_peak_changes": 0
+    }
+  ],
+  "raw_measurements": [
+    {
+      "case_id": "CASE-001",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 131.45760000043083,
+      "ms_per_requested_wafer": 131.45760000043083,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-001",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 17.416400000001886,
+      "ms_per_requested_wafer": 17.416400000001886,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-002",
+      "mode": "candidate",
+      "requested_wafers": 4,
+      "elapsed_ms": 48.11569999947096,
+      "ms_per_requested_wafer": 12.02892499986774,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-002",
+      "mode": "baseline",
+      "requested_wafers": 4,
+      "elapsed_ms": 45.61529999955383,
+      "ms_per_requested_wafer": 11.403824999888457,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-003",
+      "mode": "baseline",
+      "requested_wafers": 11,
+      "elapsed_ms": 120.8044000013615,
+      "ms_per_requested_wafer": 10.982218181941954,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-003",
+      "mode": "candidate",
+      "requested_wafers": 11,
+      "elapsed_ms": 57.989199998701224,
+      "ms_per_requested_wafer": 5.271745454427384,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-004",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.626200000056997,
+      "ms_per_requested_wafer": 24.626200000056997,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-004",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.589100001117913,
+      "ms_per_requested_wafer": 23.589100001117913,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-005",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.174800000153482,
+      "ms_per_requested_wafer": 21.174800000153482,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-005",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.125600000828854,
+      "ms_per_requested_wafer": 15.125600000828854,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-006",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.64090000060969,
+      "ms_per_requested_wafer": 13.64090000060969,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-006",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.0203000006004,
+      "ms_per_requested_wafer": 21.0203000006004,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-007",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.8003000007011,
+      "ms_per_requested_wafer": 20.8003000007011,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-007",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.039799998499802,
+      "ms_per_requested_wafer": 14.039799998499802,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-008",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.25120000023162,
+      "ms_per_requested_wafer": 23.25120000023162,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-008",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 30.95219999886467,
+      "ms_per_requested_wafer": 30.95219999886467,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-009",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 32.28830000080052,
+      "ms_per_requested_wafer": 16.14415000040026,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-009",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 22.133800001029158,
+      "ms_per_requested_wafer": 11.066900000514579,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-010",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 41.001499999765656,
+      "ms_per_requested_wafer": 13.667166666588551,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-010",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 45.70090000015625,
+      "ms_per_requested_wafer": 15.233633333385418,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-011",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.637600001165993,
+      "ms_per_requested_wafer": 23.637600001165993,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-011",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 17.05220000076224,
+      "ms_per_requested_wafer": 17.05220000076224,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-012",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.644699998825672,
+      "ms_per_requested_wafer": 14.644699998825672,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-012",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.247300001050462,
+      "ms_per_requested_wafer": 21.247300001050462,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-013",
+      "mode": "baseline",
+      "requested_wafers": 4,
+      "elapsed_ms": 85.60109999962151,
+      "ms_per_requested_wafer": 21.400274999905378,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-013",
+      "mode": "candidate",
+      "requested_wafers": 4,
+      "elapsed_ms": 42.67780000009225,
+      "ms_per_requested_wafer": 10.669450000023062,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-014",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.501300000119954,
+      "ms_per_requested_wafer": 14.501300000119954,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-014",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.64160000049742,
+      "ms_per_requested_wafer": 22.64160000049742,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-015",
+      "mode": "baseline",
+      "requested_wafers": 9,
+      "elapsed_ms": 170.35070000019914,
+      "ms_per_requested_wafer": 18.927855555577683,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-015",
+      "mode": "candidate",
+      "requested_wafers": 9,
+      "elapsed_ms": 102.32440000072529,
+      "ms_per_requested_wafer": 11.369377777858366,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-016",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.810000000783475,
+      "ms_per_requested_wafer": 15.810000000783475,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-016",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 31.401000000187196,
+      "ms_per_requested_wafer": 31.401000000187196,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-017",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 38.12420000031125,
+      "ms_per_requested_wafer": 38.12420000031125,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-017",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.957000000635162,
+      "ms_per_requested_wafer": 20.957000000635162,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-018",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 18.643100000190316,
+      "ms_per_requested_wafer": 18.643100000190316,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-018",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 26.31879999898956,
+      "ms_per_requested_wafer": 26.31879999898956,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-019",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.59920000101556,
+      "ms_per_requested_wafer": 20.59920000101556,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-019",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.672000001155538,
+      "ms_per_requested_wafer": 14.672000001155538,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-020",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.992500000516884,
+      "ms_per_requested_wafer": 14.992500000516884,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-020",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.638399999166722,
+      "ms_per_requested_wafer": 19.638399999166722,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-021",
+      "mode": "baseline",
+      "requested_wafers": 8,
+      "elapsed_ms": 98.25330000057875,
+      "ms_per_requested_wafer": 12.281662500072343,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-021",
+      "mode": "candidate",
+      "requested_wafers": 8,
+      "elapsed_ms": 44.163799999296316,
+      "ms_per_requested_wafer": 5.5204749999120395,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-022",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.723700000307872,
+      "ms_per_requested_wafer": 15.723700000307872,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-022",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.380499998893356,
+      "ms_per_requested_wafer": 23.380499998893356,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-023",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 30.07889999935287,
+      "ms_per_requested_wafer": 30.07889999935287,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-023",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 11.537299998963135,
+      "ms_per_requested_wafer": 11.537299998963135,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-024",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.5296999997081,
+      "ms_per_requested_wafer": 13.5296999997081,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-024",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.836500000674278,
+      "ms_per_requested_wafer": 24.836500000674278,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-025",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.56050000000687,
+      "ms_per_requested_wafer": 24.56050000000687,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-025",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.47729999947478,
+      "ms_per_requested_wafer": 15.47729999947478,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-026",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 16.652300000714604,
+      "ms_per_requested_wafer": 16.652300000714604,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-026",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.619899999379413,
+      "ms_per_requested_wafer": 24.619899999379413,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-027",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 33.644000001004315,
+      "ms_per_requested_wafer": 33.644000001004315,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-027",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 16.837500001201988,
+      "ms_per_requested_wafer": 16.837500001201988,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-028",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.388800000451738,
+      "ms_per_requested_wafer": 24.388800000451738,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-028",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 25.756700000783894,
+      "ms_per_requested_wafer": 25.756700000783894,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-029",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 38.40610000042943,
+      "ms_per_requested_wafer": 19.203050000214716,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-029",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 23.38650000092457,
+      "ms_per_requested_wafer": 11.693250000462285,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-030",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.62909999929252,
+      "ms_per_requested_wafer": 19.62909999929252,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-030",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 25.444599999900674,
+      "ms_per_requested_wafer": 25.444599999900674,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-031",
+      "mode": "baseline",
+      "requested_wafers": 24,
+      "elapsed_ms": 271.04049999979907,
+      "ms_per_requested_wafer": 11.293354166658295,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-031",
+      "mode": "candidate",
+      "requested_wafers": 24,
+      "elapsed_ms": 191.6228999998566,
+      "ms_per_requested_wafer": 7.984287499994025,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-032",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 27.818200000183424,
+      "ms_per_requested_wafer": 27.818200000183424,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-032",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 38.4570000005624,
+      "ms_per_requested_wafer": 38.4570000005624,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-033",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 62.81529999978375,
+      "ms_per_requested_wafer": 20.938433333261248,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-033",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 30.339000000822125,
+      "ms_per_requested_wafer": 10.113000000274042,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-034",
+      "mode": "candidate",
+      "requested_wafers": 25,
+      "elapsed_ms": 191.288899999563,
+      "ms_per_requested_wafer": 7.65155599998252,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-034",
+      "mode": "baseline",
+      "requested_wafers": 25,
+      "elapsed_ms": 290.896900000007,
+      "ms_per_requested_wafer": 11.63587600000028,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-035",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 43.174200000066776,
+      "ms_per_requested_wafer": 21.587100000033388,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-035",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 22.959700001592864,
+      "ms_per_requested_wafer": 11.479850000796432,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-036",
+      "mode": "candidate",
+      "requested_wafers": 25,
+      "elapsed_ms": 141.62089999990712,
+      "ms_per_requested_wafer": 5.664835999996285,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-036",
+      "mode": "baseline",
+      "requested_wafers": 25,
+      "elapsed_ms": 242.84660000012082,
+      "ms_per_requested_wafer": 9.713864000004833,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-037",
+      "mode": "baseline",
+      "requested_wafers": 15,
+      "elapsed_ms": 173.19180000049528,
+      "ms_per_requested_wafer": 11.546120000033019,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-037",
+      "mode": "candidate",
+      "requested_wafers": 15,
+      "elapsed_ms": 85.77629999854253,
+      "ms_per_requested_wafer": 5.718419999902835,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-038",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 42.523399999481626,
+      "ms_per_requested_wafer": 21.261699999740813,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-038",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 27.759300000980147,
+      "ms_per_requested_wafer": 13.879650000490074,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-039",
+      "mode": "baseline",
+      "requested_wafers": 5,
+      "elapsed_ms": 76.93570000083128,
+      "ms_per_requested_wafer": 15.387140000166255,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-039",
+      "mode": "candidate",
+      "requested_wafers": 5,
+      "elapsed_ms": 33.70170000016515,
+      "ms_per_requested_wafer": 6.740340000033029,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-040",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 26.027199999589357,
+      "ms_per_requested_wafer": 13.013599999794678,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-040",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 32.5847000003705,
+      "ms_per_requested_wafer": 16.29235000018525,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-041",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.737100000085775,
+      "ms_per_requested_wafer": 22.737100000085775,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-041",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.384499999825493,
+      "ms_per_requested_wafer": 12.384499999825493,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-042",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 44.408599998860154,
+      "ms_per_requested_wafer": 14.802866666286718,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-042",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 52.17899999843212,
+      "ms_per_requested_wafer": 17.39299999947737,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-043",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 26.117199999134755,
+      "ms_per_requested_wafer": 26.117199999134755,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-043",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.599000000293017,
+      "ms_per_requested_wafer": 15.599000000293017,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-044",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.469099998881575,
+      "ms_per_requested_wafer": 15.469099998881575,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-044",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.392999998672167,
+      "ms_per_requested_wafer": 19.392999998672167,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-045",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 33.98720000041067,
+      "ms_per_requested_wafer": 16.993600000205333,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-045",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 17.678099999102415,
+      "ms_per_requested_wafer": 8.839049999551207,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-046",
+      "mode": "candidate",
+      "requested_wafers": 2,
+      "elapsed_ms": 20.80980000027921,
+      "ms_per_requested_wafer": 10.404900000139605,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-046",
+      "mode": "baseline",
+      "requested_wafers": 2,
+      "elapsed_ms": 30.9863000002224,
+      "ms_per_requested_wafer": 15.4931500001112,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-047",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.725499999476597,
+      "ms_per_requested_wafer": 24.725499999476597,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-047",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.962400000513298,
+      "ms_per_requested_wafer": 14.962400000513298,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-048",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.308999999731896,
+      "ms_per_requested_wafer": 12.308999999731896,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-048",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 23.729599999569473,
+      "ms_per_requested_wafer": 23.729599999569473,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-049",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.044099999926402,
+      "ms_per_requested_wafer": 21.044099999926402,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-049",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.188799999828916,
+      "ms_per_requested_wafer": 14.188799999828916,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-050",
+      "mode": "candidate",
+      "requested_wafers": 3,
+      "elapsed_ms": 22.965000000112923,
+      "ms_per_requested_wafer": 7.655000000037641,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-050",
+      "mode": "baseline",
+      "requested_wafers": 3,
+      "elapsed_ms": 38.94100000070466,
+      "ms_per_requested_wafer": 12.98033333356822,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-051",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.037199999933364,
+      "ms_per_requested_wafer": 20.037199999933364,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-051",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.832500000513392,
+      "ms_per_requested_wafer": 12.832500000513392,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-052",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.22339999934775,
+      "ms_per_requested_wafer": 22.22339999934775,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-052",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.61909999974887,
+      "ms_per_requested_wafer": 20.61909999974887,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-053",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 24.855899999238318,
+      "ms_per_requested_wafer": 24.855899999238318,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-053",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.474900001005153,
+      "ms_per_requested_wafer": 14.474900001005153,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-054",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.17319999927713,
+      "ms_per_requested_wafer": 14.17319999927713,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-054",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 19.61709999886807,
+      "ms_per_requested_wafer": 19.61709999886807,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-055",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 20.5919999989419,
+      "ms_per_requested_wafer": 20.5919999989419,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-055",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.28830000036396,
+      "ms_per_requested_wafer": 12.28830000036396,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-056",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 12.57629999963683,
+      "ms_per_requested_wafer": 12.57629999963683,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-056",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.503300000404124,
+      "ms_per_requested_wafer": 21.503300000404124,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-057",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.231100001590676,
+      "ms_per_requested_wafer": 22.231100001590676,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-057",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 14.440000000831787,
+      "ms_per_requested_wafer": 14.440000000831787,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-058",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.54199999877892,
+      "ms_per_requested_wafer": 13.54199999877892,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-058",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.67819999885978,
+      "ms_per_requested_wafer": 21.67819999885978,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-059",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 21.858099999008118,
+      "ms_per_requested_wafer": 21.858099999008118,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-059",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 13.215700000728248,
+      "ms_per_requested_wafer": 13.215700000728248,
+      "paired_order": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    {
+      "case_id": "CASE-060",
+      "mode": "candidate",
+      "requested_wafers": 1,
+      "elapsed_ms": 15.872100000706268,
+      "ms_per_requested_wafer": 15.872100000706268,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    },
+    {
+      "case_id": "CASE-060",
+      "mode": "baseline",
+      "requested_wafers": 1,
+      "elapsed_ms": 22.01270000114164,
+      "ms_per_requested_wafer": 22.01270000114164,
+      "paired_order": [
+        "candidate",
+        "baseline"
+      ]
+    }
+  ]
+}

@@ -24,3 +24,22 @@ The original v016 checkpoint remains unchanged.
 The combined visualization is available in the dashboard.
 Repeated test evaluations are regression results, not
 independent validation.
+
+## Advanced sprint: grouped validation stacker
+
+An exploratory 3-fold `StratifiedGroupKFold` meta-classifier was fit using the
+saved v016 validation logits and 27 polar features. Standardization and the
+logistic classifier were fit only on each fold's training lots; the holdout
+lots were not used to fit that fold. The frozen v016 base model was trained on
+the separate training split. No test labels or evaluation answers were read.
+
+| Metric | Frozen v016 validation predictions | Grouped OOF meta-classifier |
+|---|---:|---:|
+| Macro F1 | 86.04% | 73.39% |
+| Scratch recall | 79.55% | 82.39% |
+| Donut recall | 91.67% | 83.33% |
+
+The stacker gained 2.84 percentage points of Scratch recall but substantially
+reduced macro F1 and pushed Donut below its 85% requirement. It was rejected
+and no checkpoint or serving configuration was changed. The original three
+grouped Scratch studies above remain recorded and unchanged.

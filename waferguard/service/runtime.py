@@ -63,9 +63,10 @@ class LockedVision:
             # Existing production graph uses original block3 Grad-CAM. Also show
             # the previously evaluated block2 method separately, explicitly labeled.
             with torch.enable_grad():
-                cam, pred = gradcam(v.model, x)
+                cam, _ = gradcam(v.model, x)
                 maps = v.model.block2(v.model.block1(v.model.stem(x)))
                 logits = v.model.classify(v.model.block3(v.model.attention(maps)))
+                pred = logits.argmax(dim=1)
                 gradient = torch.autograd.grad(
                     logits.gather(1, pred[:, None]).sum(), maps
                 )[0]

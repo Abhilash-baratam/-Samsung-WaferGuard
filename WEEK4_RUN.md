@@ -25,6 +25,8 @@ audit export. `--all` repeats all 60 cases after the 20-concurrent load test;
 omit it for the quick 20-case performance benchmark. This does not change the
 original 60-case report. The service loads v016 and the existing physical ranker.
 v014 is retained as a historical checkpoint.
+The benchmark reports vision P95 both without Grad-CAM and with the default
+Grad-CAM path; the latter is the relevant full-vision latency gate.
 
 Docker (optional if Docker Desktop is installed):
 ```powershell
